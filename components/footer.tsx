@@ -9,7 +9,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-bold">JD</span>
+              <span className="text-2xl font-bold">DH</span>
             </div>
             <p className="text-muted-foreground text-pretty">
               Fullstack Developer passionate about creating exceptional digital experiences through clean code and
@@ -55,7 +55,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground flex items-center justify-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-500" /> by John Doe © 2024
+            Made with <Heart className="w-4 h-4 text-red-500" /> by Dillon Harless © 2024
           </p>
         </div>
       </div>

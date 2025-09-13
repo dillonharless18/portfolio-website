@@ -8,7 +8,7 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "John Doe - Fullstack Developer",
+  title: "Dillon Harless - Fullstack Engineer",
   description: "Fullstack Developer Portfolio - Building modern web applications with cutting-edge technologies",
   generator: "v0.app",
 }

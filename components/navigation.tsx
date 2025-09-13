@@ -52,7 +52,7 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <span className="text-2xl font-bold text-foreground">JD</span>
+            <span className="text-2xl font-bold text-foreground">DH</span>
           </div>
 
           {/* Navigation Links */}

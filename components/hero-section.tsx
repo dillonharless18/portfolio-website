@@ -31,8 +31,7 @@ export function HeroSection() {
             </p>
 
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed text-pretty">
-              I craft exceptional digital experiences through clean code and innovative solutions. Passionate about
-              building scalable applications that make a difference.
+              Full-stack engineer building scalable systems and leading teams to deliver with clarity and speed.
             </p>
 
             {/* Social Links */}

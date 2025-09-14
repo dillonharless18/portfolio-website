@@ -11,7 +11,7 @@ export function HeroSection() {
           <div className="mb-8">
             <div className="relative w-48 h-48 mx-auto mb-8">
               <Image
-                src="/placeholder-nnyqf.png"
+                src="/dillonharless.jpeg"
                 alt="Profile"
                 fill
                 className="rounded-full object-cover shadow-lg"
@@ -31,7 +31,9 @@ export function HeroSection() {
             </p>
 
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed text-pretty">
-              Full-stack engineer building scalable systems and leading teams to deliver with clarity and speed.
+              Full-stack engineer building scalable systems and leading teams to deliver with clarity and speed. <br /> <br />
+              {/* TODO: Add a link to the AI page and style it as a link */}
+              <a href="https://www.dillonharless.com/ai" target="_blank" rel="noopener noreferrer">Ask my AI about me!</a>
             </p>
 
             {/* Social Links */}

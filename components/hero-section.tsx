@@ -39,26 +39,26 @@ export function HeroSection() {
             {/* Social Links */}
             <div className="flex items-center justify-center space-x-6 pt-4">
               <Button variant="ghost" size="icon" className="w-12 h-12">
-                <Github className="w-6 h-6" />
+                <a href="https://github.com/dillonharless18" target="_blank" rel="noopener noreferrer">
+                  <Github className="w-6 h-6" />
+                </a>
                 <span className="sr-only">GitHub</span>
               </Button>
               <Button variant="ghost" size="icon" className="w-12 h-12">
-                <Linkedin className="w-6 h-6" />
+                <a href="https://www.linkedin.com/in/dillon-harless-2b91a4b8/" target="_blank" rel="noopener noreferrer">
+                  <Linkedin className="w-6 h-6" />
+                </a>
                 <span className="sr-only">LinkedIn</span>
-              </Button>
-              <Button variant="ghost" size="icon" className="w-12 h-12">
-                <Mail className="w-6 h-6" />
-                <span className="sr-only">Email</span>
               </Button>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-              <Button size="lg" className="w-full sm:w-auto">
-                View My Work
+              <Button size="lg" className="w-full sm:w-auto" asChild>
+                <a href="#projects">View My Work</a>
               </Button>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto bg-transparent">
-                Get In Touch
+              <Button variant="outline" size="lg" className="w-full sm:w-auto bg-transparent" asChild>
+                <a href="#contact">Get In Touch</a>
               </Button>
             </div>
           </div>

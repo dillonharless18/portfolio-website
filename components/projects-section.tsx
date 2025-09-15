@@ -9,7 +9,7 @@ const projects = [
     title: "Code-ified Lambda Factory",
     description:
       "A framework that streamlines Lambda creation in CDK apps by auto-discovering functions and wiring them into your infrastructure. It's a simple way to create Lambda functions in your CDK app, and drastically sped up our deployment time.",
-    image: "/task-management-dashboard.png",
+    image: "/lambda_factory_ghiblified.png",
     technologies: ["Typescript", "Node.js", "AWS CDK", "Lambda", "DevOps", "Serverless"],
     liveUrl: "#",
     githubUrl: "https://github.com/dillonharless18/lambdas-erp",
@@ -33,9 +33,9 @@ const projects = [
     githubUrl: "https://github.com/dillonharless18/QBD-integration-.NET",
   },
   {
-    title: "Using ML to Predict Surf Conditions - My graduate capstone project!",
+    title: "Using ML to Predict Surf Conditions",
     description:
-      "I used machine learning to predict surf conditions based on weather data and real historical human accounts I scraped from a local website called WBLiveSurf. I used a variety of methods to predict what's known as the Fun Factor.",
+      "I used machine learning to predict surf conditions based on weather data and real historical human accounts I scraped from a local website called WBLiveSurf. I used a variety of methods to predict what's known as the Fun Factor. This was my graduate capstone project!",
     image: "/placeholder-p8eq1.png",
     technologies: ["Python", "Pandas", "PyTorch", "Google Colab"],
     liveUrl: "#",

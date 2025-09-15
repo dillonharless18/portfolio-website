@@ -54,7 +54,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="font-medium">Location</p>
-                  <p className="text-muted-foreground">San Francisco, CA</p>
+                  <p className="text-muted-foreground">By the ocean in North Carolina!</p>
                 </div>
               </div>
             </div>
@@ -86,17 +86,17 @@ export function ContactSection() {
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">First Name</Label>
-                  <Input id="firstName" placeholder="Dillon" />
+                  <Input id="firstName" placeholder="First Name" />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="lastName">Last Name</Label>
-                  <Input id="lastName" placeholder="Harless" />
+                  <Input id="lastName" placeholder="Last Name" />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="developer.dillonharless@gmail.com" />
+                <Input id="email" type="email" placeholder="email@example.com" />
               </div>
 
               <div className="space-y-2">

@@ -6,15 +6,18 @@ const skills = [
   "React",
   "Next.js",
   "TypeScript",
+  "AI (Cursor, Claude, GPT, etc.)",
+  "RAGAS",
+  "DeepEval",
   "Node.js",
   "Python",
   "PostgreSQL",
-  "MongoDB",
+  "NoSQL",
   "AWS",
   "Docker",
   "GraphQL",
   "Tailwind CSS",
-  "Git",
+  "Git"
 ]
 
 export function AboutSection() {
@@ -33,15 +36,16 @@ export function AboutSection() {
           <div className="space-y-6">
             <div className="space-y-4">
               <p className="text-lg leading-relaxed text-pretty">
-                With over 5 years of experience in fullstack development, I specialize in building modern web
-                applications that are both performant and user-friendly. My journey began with a curiosity for how
-                things work, which led me to pursue computer science and eventually become a software engineer.
+                With over 8 years of experience in fullstack development, I specialize in building modern web
+                applications that are both performant and user-friendly. My journey began as a sole developer building Alexa skills,
+                and eventually led me to become a full-stack engineer working for startups and large corporations.
               </p>
 
+              {/* TODO: Add a link to the AI page and style it as a link */}
               <p className="text-lg leading-relaxed text-pretty">
-                I believe in writing clean, maintainable code and staying up-to-date with the latest technologies. When
-                I'm not coding, you can find me contributing to open-source projects, writing technical articles, or
-                exploring new frameworks.
+                I believe in writing clean, maintainable code and staying up-to-date with the latest technologies. I also love working 
+                with AI and using it to build better products. <a href="https://www.dillonharless.com/ai" target="_blank" rel="noopener noreferrer"> Ask my AI about me! </a>
+                It has made me 10x more productive, however, it's not a replacement for human intelligence. It can just as easily be used to make us 10x less productive!
               </p>
             </div>
 
@@ -62,7 +66,8 @@ export function AboutSection() {
           <div className="relative">
             <Card className="overflow-hidden">
               <div className="aspect-square relative">
-                <Image src="/developer-multiple-monitors.png" alt="About me" fill className="object-cover" />
+                {/* <Image src="/developer-multiple-monitors.png" alt="About me" fill className="object-cover" /> */}
+                <Image src="/working_at_desk_ghibli.png" alt="About me" fill className="object-cover" />
               </div>
             </Card>
           </div>

@@ -6,40 +6,40 @@ import Image from "next/image"
 
 const projects = [
   {
-    title: "E-Commerce Platform",
+    title: "Code-ified Lambda Factory",
     description:
-      "A full-featured e-commerce platform built with Next.js, featuring user authentication, payment processing, and admin dashboard.",
-    image: "/modern-ecommerce-interface.png",
-    technologies: ["Next.js", "TypeScript", "Stripe", "PostgreSQL"],
-    liveUrl: "#",
-    githubUrl: "#",
-  },
-  {
-    title: "Task Management App",
-    description:
-      "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
+      "A framework that streamlines Lambda creation in CDK apps by auto-discovering functions and wiring them into your infrastructure. It's a simple way to create Lambda functions in your CDK app, and drastically sped up our deployment time.",
     image: "/task-management-dashboard.png",
-    technologies: ["React", "Node.js", "Socket.io", "MongoDB"],
+    technologies: ["Typescript", "Node.js", "AWS CDK", "Lambda", "DevOps", "Serverless"],
     liveUrl: "#",
-    githubUrl: "#",
+    githubUrl: "https://github.com/dillonharless18/lambdas-erp",
   },
   {
-    title: "Weather Analytics Dashboard",
+    title: "CDK Infrastructure for a Serverless ERP",
     description:
-      "A comprehensive weather analytics dashboard that visualizes climate data with interactive charts and forecasting capabilities.",
+      "A very robust AWS CDK application for creating and managing the infrastructure of a serverless ERP application I built for a customer. It happens to leverage the Code-ified Lambda Factory to create Lambda functions!",
     image: "/weather-analytics-dashboard-with-charts.jpg",
-    technologies: ["Vue.js", "Python", "FastAPI", "Chart.js"],
+    technologies: ["TypeScript", "Node.js", "AWS CDK", "DevOps", "Serverless"],
     liveUrl: "#",
-    githubUrl: "#",
+    githubUrl: "https://github.com/dillonharless18/cdk-infrastructure-serverless-erp",
   },
   {
-    title: "Social Media API",
+    title: "QBD Integration",
     description:
-      "A RESTful API for a social media platform with user authentication, post management, and real-time messaging capabilities.",
-    image: "/placeholder-p8eq1.png",
-    technologies: ["Node.js", "Express", "JWT", "Redis"],
+      "A modular integration between Quickbooks Desktop and a third party application. It uses the Quickbooks Desktop SDK to read and write data to Quickbooks Desktop, and uses AWS SQS to send and receive messages between the two applications.",
+    image: "/modern-ecommerce-interface.png",
+    technologies: [".NET", "C#", "Quickbooks Desktop SDK", "AWS", "SQS"],
     liveUrl: "#",
-    githubUrl: "#",
+    githubUrl: "https://github.com/dillonharless18/QBD-integration-.NET",
+  },
+  {
+    title: "Using ML to Predict Surf Conditions - My graduate capstone project!",
+    description:
+      "I used machine learning to predict surf conditions based on weather data and real historical human accounts I scraped from a local website called WBLiveSurf. I used a variety of methods to predict what's known as the Fun Factor.",
+    image: "/placeholder-p8eq1.png",
+    technologies: ["Python", "Pandas", "PyTorch", "Google Colab"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/dillonharless18/TransformWBLiveSurfData",
   },
 ]
 

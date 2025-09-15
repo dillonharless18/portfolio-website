@@ -18,16 +18,16 @@ const projects = [
     title: "CDK Infrastructure for a Serverless ERP",
     description:
       "A very robust AWS CDK application for creating and managing the infrastructure of a serverless ERP application I built for a customer. It happens to leverage the Code-ified Lambda Factory to create Lambda functions!",
-    image: "/weather-analytics-dashboard-with-charts.jpg",
+    image: "/cdk_infra_ghiblified.png",
     technologies: ["TypeScript", "Node.js", "AWS CDK", "DevOps", "Serverless"],
     liveUrl: "#",
     githubUrl: "https://github.com/dillonharless18/cdk-infrastructure-serverless-erp",
   },
   {
-    title: "QBD Integration",
+    title: "Quickbooks Desktop Integration - Message-Driven Architecture",
     description:
       "A modular integration between Quickbooks Desktop and a third party application. It uses the Quickbooks Desktop SDK to read and write data to Quickbooks Desktop, and uses AWS SQS to send and receive messages between the two applications.",
-    image: "/modern-ecommerce-interface.png",
+    image: "/qbd_integration_ghiblified.png",
     technologies: [".NET", "C#", "Quickbooks Desktop SDK", "AWS", "SQS"],
     liveUrl: "#",
     githubUrl: "https://github.com/dillonharless18/QBD-integration-.NET",
@@ -36,7 +36,7 @@ const projects = [
     title: "Using ML to Predict Surf Conditions",
     description:
       "I used machine learning to predict surf conditions based on weather data and real historical human accounts I scraped from a local website called WBLiveSurf. I used a variety of methods to predict what's known as the Fun Factor. This was my graduate capstone project!",
-    image: "/placeholder-p8eq1.png",
+    image: "/fun_factor_prediction_ghiblified.png",
     technologies: ["Python", "Pandas", "PyTorch", "Google Colab"],
     liveUrl: "#",
     githubUrl: "https://github.com/dillonharless18/TransformWBLiveSurfData",
@@ -64,6 +64,7 @@ export function ProjectsSection() {
                   width={400}
                   height={300}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  style={{ objectPosition: 'center 20%' }} // 20% from top
                 />
               </div>
 

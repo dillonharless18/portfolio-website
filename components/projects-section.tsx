@@ -50,7 +50,8 @@ export function ProjectsSection() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-balance">Featured Projects</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-            A showcase of my recent work and the technologies I'm passionate about
+            A showcase of my recent work and the technologies I'm passionate about. Compiling info here is an ongoing process so please check back often!
+            For some of these projects, I'll have the code, for others I'll maybe just have the website. I'm always adding more projects to this list!
           </p>
         </div>
 

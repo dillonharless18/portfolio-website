@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
 import "./globals.css"
+// import { ChatFab } from "@/components/chat-fab"
 
 export const metadata: Metadata = {
   title: "Dillon Harless - Fullstack Engineer",
@@ -25,6 +26,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         <Analytics />
+        {/* <ChatFab /> */}
       </body>
     </html>
   )

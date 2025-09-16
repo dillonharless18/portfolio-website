@@ -44,7 +44,7 @@ export function AboutSection() {
               {/* TODO: Add a link to the AI page and style it as a link */}
               <p className="text-lg leading-relaxed text-pretty">
                 I believe in writing clean, maintainable code and staying up-to-date with the latest technologies. I also love working 
-                with AI and using it to build better products. <a href="https://www.dillonharless.com/ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 underline hover:no-underline transition-all duration-200"> Ask my AI about me! </a>
+                with AI and using it to build better products. <a href="/ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 underline hover:no-underline transition-all duration-200"> Ask my AI about me! </a>
                 It has made me 10x more productive, however, it's not a replacement for human intelligence. It can just as easily be used to make us 10x less productive!
               </p>
             </div>

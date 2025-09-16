@@ -1,12 +1,12 @@
 import type { Config } from "drizzle-kit";
+import { env } from "@/lib/env.mjs";
 
 export default {
-  schema: "./lib/db/schema/**/*.ts",
-  out: "./drizzle",
+  schema: "./lib/db/schema",
   dialect: "postgresql",
+  out: "./lib/db/migrations",
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    url: env.DATABASE_URL,
   },
-  verbose: true,
-  strict: true,
+  verbose: true
 } satisfies Config;

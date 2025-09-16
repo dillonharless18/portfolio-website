@@ -11,7 +11,12 @@ const runMigrate = async () => {
   }
 
   
-const connection = postgres(env.DATABASE_URL, { max: 1 });
+const connection = postgres(env.DATABASE_URL, 
+  { 
+    max: 1,
+    ssl: 'require',
+  }
+);
 
 const db = drizzle(connection);
 
@@ -20,7 +25,7 @@ const db = drizzle(connection);
 
   const start = Date.now();
 
-  await migrate(db, { migrationsFolder: 'lib/db/migrations' });
+  await migrate(db, { migrationsFolder: './lib/db/migrations' });
 
   const end = Date.now();
 

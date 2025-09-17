@@ -11,12 +11,23 @@ export default function Chat() {
       <div className="space-y-4">
         {messages.map(m => (
           <div key={m.id} className="whitespace-pre-wrap">
-            <div key={m.id.concat('002')}>
-              <div key={m.id.concat('003')} className="font-bold">{m.role}</div>
+            <div>
+              <div className="font-bold">{m.role}</div>
               {m.parts.map(part => {
                 switch (part.type) {
                   case 'text':
-                    return <p key={part.text.concat(part.type)}>{part.text}</p>;
+                    return <p>{part.text}</p>;
+                  case 'tool-addResource':
+                  case 'tool-getInformation':
+                    return (
+                      <p>
+                        <strong>call{part.state === 'output-available' ? 'ed' : 'ing'}{' '}</strong>
+                        <strong>tool:</strong> <i>{part.type}</i>
+                        <pre className="my-4 bg-zinc-100 p-2 rounded-sm whitespace-pre-wrap">
+                          {JSON.stringify(part.input, null, 2)}
+                        </pre>
+                      </p>
+                    );
                 }
               })}
             </div>

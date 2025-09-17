@@ -65,7 +65,7 @@ export default function Chat() {
             </h2>
 
             <p className="mt-3 text-center text-sm text-muted-foreground leading-relaxed">
-              Ask about my background, skills, and projects. It uses a vector DB in RAG and only answers from verified info.
+              Ask about my background, skills, and projects. It uses a vector DB in RAG and only answers from verified info. <br /> Sample questions:
             </p>
 
             <div className="mt-5 grid gap-2 text-sm text-muted-foreground">

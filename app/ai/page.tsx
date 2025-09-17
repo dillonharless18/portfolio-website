@@ -57,7 +57,7 @@ export default function Chat() {
 
     { 
       messages.length === 0 && status === 'ready' && (
-        <div className="flex w-full max-w-md mx-auto py-24">
+        <div className="w-full max-w-md mx-auto px-4 pt-16 lg:pt-20 pb-8">
           <div className="w-full rounded-2xl border bg-muted/10 backdrop-blur p-6 shadow-sm">
             <h2 className="text-center text-2xl font-semibold tracking-tight">
               <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
@@ -91,8 +91,8 @@ export default function Chat() {
         </div>
       )
     }
-    <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
-      <div className="mb-12 space-y-4 pb-12">
+    <div className="flex flex-col w-full max-w-md mx-auto px-4 pt-16 lg:pt-20">
+      <div className="mb-12 space-y-4 pb-28">
         {messages.map((msg) => {
           const hasText = msg.parts.some(p => p.type === "text" && p.text?.trim())
           return (
@@ -133,19 +133,23 @@ export default function Chat() {
       </div>
 
       <form
-        onSubmit={e => {
-          e.preventDefault();
-          sendMessage({ text: input });
-          setInput('');
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (!input.trim() || status !== 'ready') return
+          sendMessage({ text: input })
+          setInput('')
         }}
+        className="fixed inset-x-0 bottom-0 z-50 bg-background/95 backdrop-blur px-4 pb-4 border-t"
       >
-        <input
-          className="fixed bottom-0 w-full max-w-md p-2 mb-8 border border-gray-300 rounded shadow-xl bg-white dark:bg-black dark:text-white"
-          value={input}
-          disabled={status !== 'ready'}
-          placeholder="Say something..."
-          onChange={e => setInput(e.currentTarget.value)}
-        />
+        <div className="mx-auto w-full max-w-md pt-4">
+          <input
+            className="w-full rounded-md border px-3 py-2 placeholder:text-white/70 disabled:[::placeholder]:text-white/40"
+            value={input}
+            onChange={(e) => setInput(e.currentTarget.value)}
+            placeholder="Say something..."
+            disabled={status !== 'ready'}
+          />
+        </div>
       </form>
     </div>
     </>

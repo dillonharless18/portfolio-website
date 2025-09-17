@@ -1,16 +1,23 @@
 'use client';
 
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { useChat } from '@ai-sdk/react';
-import { useState } from 'react';
 
 export default function Chat() {
   const [input, setInput] = useState('');
   const { messages, sendMessage } = useChat();
+  const endRef = useRef<HTMLDivElement | null>(null);
+
+  // Auto-scroll when new messages arrive (works for streaming too)
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages]);
+
   return (
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
-      <div className="space-y-4">
+      <div className="mb-12 space-y-4 pb-12">
         {messages.map(m => (
-          <div key={m.id} className="whitespace-pre-wrap">
+          <div key={m.id} className="whitespace-pre-wrap rounded-md border p-3">
             <div>
               <div className="font-bold">{m.role}</div>
               {m.parts.map(part => {
@@ -33,6 +40,8 @@ export default function Chat() {
             </div>
           </div>
         ))}
+        {/* <div aria-hidden className="h-24" /> */}
+        <div ref={endRef} />
       </div>
 
       <form

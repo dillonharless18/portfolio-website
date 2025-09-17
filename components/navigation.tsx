@@ -88,9 +88,11 @@ export function Navigation() {
               <span className="sr-only">Toggle theme</span>
             </Button>
 
-            <Button variant="outline" size="sm" className="hidden sm:flex bg-transparent">
-              <Download className="w-4 h-4 mr-2" />
-              Download CV
+            <Button variant="outline" size="sm" className="hidden sm:flex bg-transparent" asChild>
+              <a href="/Dillon-Harless-Resume.pdf" download="Dillon-Harless-Resume.pdf">
+                <Download className="w-4 h-4 mr-2" />
+                Download CV
+              </a>
             </Button>
           </div>
         </div>

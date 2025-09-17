@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Heart } from "lucide-react"
+import { Github, Linkedin, Twitter, Heart, WavesIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function Footer() {
@@ -55,7 +55,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground flex items-center justify-center gap-2">
-            Made with <Heart className="w-4 h-4 text-red-500" /> by Dillon Harless © 2024
+            Dillon Harless © 2025 
           </p>
         </div>
       </div>

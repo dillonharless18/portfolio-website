@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { Suspense, useEffect, useRef, useState, useTransition } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ChevronDown } from 'lucide-react';
 import { Loader2 } from "lucide-react"
@@ -47,13 +47,14 @@ export default function Chat() {
     )
   }
 
+
   return (
     <>
     <Navigation />
-    {
-      // Minimal optional admin login
-      useSearchParams().get('admin') === '1' &&  <AdminLogin />
-    }
+    <Suspense fallback={null}>
+      <AdminLogin />
+    </Suspense>
+
     { 
       messages.length === 0 && status === 'ready' && (
         <div className="flex w-full max-w-md mx-auto py-24">

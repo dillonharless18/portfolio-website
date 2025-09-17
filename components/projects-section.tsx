@@ -85,10 +85,10 @@ export function ProjectsSection() {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button size="sm" className="flex-1">
+                  {/* <Button size="sm" className="flex-1">
                     <ExternalLink className="w-4 h-4 mr-2" />
                     Live Demo
-                  </Button>
+                  </Button> */}
                   <Button variant="outline" size="sm" className="flex-1 bg-transparent">
                     <GitHubLogoIcon className="w-4 h-4 mr-2" />
                     Code

@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ChevronDown } from 'lucide-react';
+import { Loader2 } from "lucide-react"
 
 export default function Chat() {
   const [input, setInput] = useState('');
-  const { messages, sendMessage } = useChat();
+  const { messages, sendMessage, status } = useChat();
   const endRef = useRef<HTMLDivElement | null>(null);
 
   // Auto-scroll when new messages arrive (works for streaming too)
@@ -74,6 +75,14 @@ export default function Chat() {
             </div>
           )
         })}
+
+        {status !== 'ready' && (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Loader2 className="h-3 w-3 animate-spin" />
+            <span>Thinking…</span>
+          </div>
+        )}
+
         <div ref={endRef} />
       </div>
 
@@ -87,6 +96,7 @@ export default function Chat() {
         <input
           className="fixed bottom-0 w-full max-w-md p-2 mb-8 border border-gray-300 rounded shadow-xl"
           value={input}
+          disabled={status !== 'ready'}
           placeholder="Say something..."
           onChange={e => setInput(e.currentTarget.value)}
         />

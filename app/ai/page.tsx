@@ -46,42 +46,13 @@ export default function Chat() {
   return (
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
       <div className="mb-12 space-y-4 pb-12">
-        {/* {messages.map(msg => (
-          <div key={msg.id} className="whitespace-pre-wrap rounded-md border p-3">
-            <div>
-              <div className="font-bold">
-                {msg.role}
-              </div>
+        {messages.map((msg) => {
+          const hasText = msg.parts.some(p => p.type === "text" && p.text?.trim())
+          return (
+            <div key={msg.id} className="whitespace-pre-wrap rounded-md border p-3">
+              <div className="font-bold">{msg.role}</div>
               {msg.parts.map((part, i) => {
                 const partKey = `${msg.id}-${(part as any).id ?? i}-${part.type}` // TODO - If I change to allow deletion/editing of messages, I need to update this key since it's an index
-                switch (part.type) {
-                  case 'text':
-                    return <p key={partKey}>{part.text}</p>;
-                  case 'tool-addResource':
-                  case 'tool-getInformation':
-                    return (
-                      <div key={`tool-${msg.id}-${i}`} className="my-2 rounded border p-2">
-                        <div className="text-xs mb-1">
-                          <strong>{part.state === 'output-available' ? 'called' : 'calling'} </strong>
-                          <strong>tool:</strong> <i>{part.type}</i>
-                        </div>
-                        <pre className="whitespace-pre-wrap text-xs bg-muted/30 p-2 rounded overflow-auto">
-                          {JSON.stringify(part, null, 2)}
-                        </pre>
-                      </div>
-                    );
-                }
-              })}
-            </div>
-          </div>
-        ))} */}
-        {messages.map((m) => {
-          const hasText = m.parts.some(p => p.type === "text" && p.text?.trim())
-          return (
-            <div key={m.id} className="whitespace-pre-wrap rounded-md border p-3">
-              <div className="font-bold">{m.role}</div>
-              {m.parts.map((part, i) => {
-                const partKey = `${m.id}-${(part as any).id ?? i}-${part.type}` // TODO - If I change to allow deletion/editing of messages, I need to update this key since it's an index
                 switch (part.type) {
                   case "text":
                     return <p key={partKey}>{part.text}</p>

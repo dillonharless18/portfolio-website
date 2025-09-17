@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Moon, Sun, Download } from "lucide-react"
+import { Moon, Sun, Download, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
+import * as Dialog from "@radix-ui/react-dialog"
 
 const navItems = [
   { name: "Home", href: "/#home" },
@@ -18,6 +19,7 @@ export function Navigation() {
   const [activeSection, setActiveSection] = useState("home")
   const [isScrolled, setIsScrolled] = useState(false)
   const { theme, setTheme } = useTheme()
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,7 +59,7 @@ export function Navigation() {
           </div>
 
           {/* Navigation Links */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <div className="ml-10 flex items-baseline space-x-8">
               {navItems.map((item) => (
                 <a
@@ -88,6 +90,11 @@ export function Navigation() {
               <span className="sr-only">Toggle theme</span>
             </Button>
 
+            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}>
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Open menu</span>
+            </Button>
+
             <Button variant="outline" size="sm" className="hidden sm:flex bg-transparent" asChild>
               <a href="/Dillon-Harless-Resume.pdf" download="Dillon-Harless-Resume.pdf">
                 <Download className="w-4 h-4 mr-2" />
@@ -97,6 +104,30 @@ export function Navigation() {
           </div>
         </div>
       </div>
+
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50" />
+          <Dialog.Content className="fixed inset-y-0 right-0 w-full max-w-xs bg-background border-l p-6 z-50">
+            <div className="flex items-center justify-between mb-6">
+              <span className="text-lg font-semibold">Menu</span>
+              <Button variant="ghost" size="icon" onClick={() => setOpen(false)}>
+                <X className="h-5 w-5" />
+                <span className="sr-only">Close</span>
+              </Button>
+            </div>
+            <div className="flex flex-col space-y-3">
+              <a href="/#home" className="py-2" onClick={() => setOpen(false)}>Home</a>
+              <a href="/#about" className="py-2" onClick={() => setOpen(false)}>About</a>
+              <a href="/#projects" className="py-2" onClick={() => setOpen(false)}>Projects</a>
+              <a href="/#blog" className="py-2" onClick={() => setOpen(false)}>Blog</a>
+              <a href="/#contact" className="py-2" onClick={() => setOpen(false)}>Contact</a>
+              <a href="/ai" className="py-2" onClick={() => setOpen(false)}>AI Chat</a>
+              <a href="/Dillon-Harless-Resume.pdf" download className="py-2">Download CV</a>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </nav>
   )
 }

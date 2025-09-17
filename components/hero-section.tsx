@@ -5,7 +5,10 @@ import Image from "next/image"
 
 export function HeroSection() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+    <section 
+      id="home" 
+      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 lg:pt-20 scroll-mt-20 lg:scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
           {/* Profile Image */}

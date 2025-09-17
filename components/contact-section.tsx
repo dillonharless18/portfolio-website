@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Mail, MapPin, Phone, Github, Linkedin, Twitter } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons"
 
 export function ContactSection() {
   return (
@@ -64,13 +65,10 @@ export function ContactSection() {
               <h4 className="font-medium mb-4">Follow Me</h4>
               <div className="flex gap-4">
                 <Button variant="outline" size="icon">
-                  <Github className="w-5 h-5" />
+                  <GitHubLogoIcon className="w-5 h-5" />
                 </Button>
                 <Button variant="outline" size="icon">
-                  <Linkedin className="w-5 h-5" />
-                </Button>
-                <Button variant="outline" size="icon">
-                  <Twitter className="w-5 h-5" />
+                  <LinkedInLogoIcon className="w-5 h-5" />
                 </Button>
               </div>
             </div>

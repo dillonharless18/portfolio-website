@@ -1,8 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 import Image from "next/image"
+import { GitHubLogoIcon } from "@radix-ui/react-icons"
 
 const projects = [
   {
@@ -89,7 +90,7 @@ export function ProjectsSection() {
                     Live Demo
                   </Button>
                   <Button variant="outline" size="sm" className="flex-1 bg-transparent">
-                    <Github className="w-4 h-4 mr-2" />
+                    <GitHubLogoIcon className="w-4 h-4 mr-2" />
                     Code
                   </Button>
                 </div>

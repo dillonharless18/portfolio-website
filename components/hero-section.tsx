@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, ArrowDown } from "lucide-react"
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons"
+import { Mail, ArrowDown } from "lucide-react"
 import Image from "next/image"
 
 export function HeroSection() {
@@ -40,13 +41,13 @@ export function HeroSection() {
             <div className="flex items-center justify-center space-x-6 pt-4">
               <Button variant="ghost" size="icon" className="w-12 h-12">
                 <a href="https://github.com/dillonharless18" target="_blank" rel="noopener noreferrer">
-                  <Github className="w-6 h-6" />
+                  <GitHubLogoIcon className="w-6 h-6" />
                 </a>
                 <span className="sr-only">GitHub</span>
               </Button>
               <Button variant="ghost" size="icon" className="w-12 h-12">
                 <a href="https://www.linkedin.com/in/dillon-harless-2b91a4b8/" target="_blank" rel="noopener noreferrer">
-                  <Linkedin className="w-6 h-6" />
+                  <LinkedInLogoIcon className="w-6 h-6" />
                 </a>
                 <span className="sr-only">LinkedIn</span>
               </Button>

@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Heart, WavesIcon } from "lucide-react"
+import { GitHubLogoIcon, LinkedInLogoIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 
 export function Footer() {
@@ -41,13 +41,10 @@ export function Footer() {
             <h3 className="font-semibold">Connect</h3>
             <div className="flex gap-2">
               <Button variant="ghost" size="icon">
-                <Github className="w-5 h-5" />
+                <GitHubLogoIcon className="w-5 h-5" />
               </Button>
               <Button variant="ghost" size="icon">
-                <Linkedin className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="icon">
-                <Twitter className="w-5 h-5" />
+                <LinkedInLogoIcon className="w-5 h-5" />
               </Button>
             </div>
           </div>

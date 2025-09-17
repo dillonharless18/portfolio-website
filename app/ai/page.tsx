@@ -5,6 +5,8 @@ import { useChat } from '@ai-sdk/react';
 import { ChevronDown } from 'lucide-react';
 import { Loader2 } from "lucide-react"
 import { Navigation } from '@/components/navigation';
+import { useSearchParams } from 'next/navigation';
+import AdminLogin from '@/components/admin-login';
 
 export default function Chat() {
   const [input, setInput] = useState('');
@@ -48,40 +50,46 @@ export default function Chat() {
   return (
     <>
     <Navigation />
-    { messages.length === 0 && status === 'ready' && (
-      <div className="flex w-full max-w-md mx-auto py-24">
-        <div className="w-full rounded-2xl border bg-muted/10 backdrop-blur p-6 shadow-sm">
-          <h2 className="text-center text-2xl font-semibold tracking-tight">
-            <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Welcome to my AI!
-            </span>
-          </h2>
+    {
+      // Minimal optional admin login
+      useSearchParams().get('admin') === '1' &&  <AdminLogin />
+    }
+    { 
+      messages.length === 0 && status === 'ready' && (
+        <div className="flex w-full max-w-md mx-auto py-24">
+          <div className="w-full rounded-2xl border bg-muted/10 backdrop-blur p-6 shadow-sm">
+            <h2 className="text-center text-2xl font-semibold tracking-tight">
+              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+                Welcome to my AI!
+              </span>
+            </h2>
 
-          <p className="mt-3 text-center text-sm text-muted-foreground leading-relaxed">
-            Ask about my background, skills, and projects. It uses a vector DB in RAG and only answers from verified info.
-          </p>
+            <p className="mt-3 text-center text-sm text-muted-foreground leading-relaxed">
+              Ask about my background, skills, and projects. It uses a vector DB in RAG and only answers from verified info.
+            </p>
 
-          <div className="mt-5 grid gap-2 text-sm text-muted-foreground">
-            <div className="flex items-start gap-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
-              How many years of experience do you have?
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
-              What’s your favorite project you’ve worked on?
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
-              What are you great at?
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
-              What’s your experience with cloud?
+            <div className="mt-5 grid gap-2 text-sm text-muted-foreground">
+              <div className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
+                How many years of experience do you have?
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
+                What’s your favorite project you’ve worked on?
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
+                What are you great at?
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary/80"></span>
+                What’s your experience with cloud?
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    )}
+      )
+    }
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
       <div className="mb-12 space-y-4 pb-12">
         {messages.map((msg) => {

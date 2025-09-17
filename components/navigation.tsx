@@ -6,11 +6,12 @@ import { Moon, Sun, Download } from "lucide-react"
 import { useTheme } from "next-themes"
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Blog", href: "#blog" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/#home" },
+  { name: "About", href: "/#about" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Blog", href: "/#blog" },
+  { name: "Contact", href: "/#contact" },
+  { name: "AI Chat", href: "/ai" },
 ]
 
 export function Navigation() {

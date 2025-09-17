@@ -26,7 +26,6 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
         <Analytics />
-        {/* <ChatFab /> */}
       </body>
     </html>
   )

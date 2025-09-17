@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from 'react';
 import { useChat } from '@ai-sdk/react';
 import { ChevronDown } from 'lucide-react';
 import { Loader2 } from "lucide-react"
+import { Navigation } from '@/components/navigation';
 
 export default function Chat() {
   const [input, setInput] = useState('');
@@ -45,6 +46,8 @@ export default function Chat() {
   }
 
   return (
+    <>
+    <Navigation />
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
       <div className="mb-12 space-y-4 pb-12">
         {messages.map((msg) => {
@@ -102,5 +105,6 @@ export default function Chat() {
         />
       </form>
     </div>
+    </>
   );
 }

@@ -56,7 +56,7 @@ const roles: Role[] = [
     period: "October 2022 - April 2024",
     note: "Concurrent with AWS; full-time from October 2023",
     highlights: [
-      "Co-founded a software company with two partners and led three offshore developers using Scrum and TDD, building custom ERP and planning software for a roughly 200-person client",
+      "Co-founded a software company with two partners and led three developers using Scrum and TDD, building custom ERP and planning software for a roughly 200-person client",
       "Architected and built a three-module ERP integrating AI-driven OCR and QuickBooks Desktop",
       "Cut time to deploy a fully permissioned API endpoint by about 70% by creating a serverless API framework on AWS CDK",
     ],
@@ -79,7 +79,7 @@ const roles: Role[] = [
     period: "June 2021 - October 2022",
     highlights: [
       "Co-built COREConnect, a disaster response platform that let people in need and the responders helping them share information once instead of resubmitting it to several organizations, cutting duplicative work by up to 90%",
-      "Hired and led three offshore developers as the product grew, running the team with Scrum",
+      "Hired and led three developers as the product grew, running the team with Scrum",
       "Architected, developed, and deployed the serverless application with infrastructure as code (AWS CDK) and CI/CD",
     ],
     stack: ["TypeScript", "React", "Next.js", "GraphQL", "AWS CDK", "PostgreSQL"],

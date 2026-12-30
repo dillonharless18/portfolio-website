@@ -1,6 +1,5 @@
-// Sliding-window rate limiter kept in memory.
-// On serverless hosting each running instance has its own memory, so this slows abuse down
-// rather than guaranteeing a hard cap. A hard cap needs a shared store or a firewall rule.
+// Kept in memory, and on serverless hosting each instance has its own, so this slows abuse
+// down but is not a hard cap. A hard cap needs a shared store or a firewall rule.
 
 type Options = {
   limit: number
@@ -10,7 +9,6 @@ type Options = {
 
 export type RateLimitResult = { allowed: true } | { allowed: false; retryAfterSeconds: number }
 
-// Forget idle callers once the table grows past this, so memory stays bounded.
 const MAX_TRACKED_KEYS = 5000
 
 export const createRateLimiter = ({ limit, windowMs, now = Date.now }: Options) => {

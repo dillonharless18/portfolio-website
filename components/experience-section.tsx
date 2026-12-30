@@ -2,8 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Award, GraduationCap } from "lucide-react"
 
-// Curated from the resume PDF in public/ (the AI chat reads the full resume; this is the short version).
-// Update it by hand when the resume changes.
+// Curated by hand from the resume PDF in public/. Update it when the resume changes.
 
 const certifications = [
   "AWS Certified Solutions Architect - Professional",
@@ -120,7 +119,6 @@ export function ExperienceSection() {
           </p>
         </div>
 
-        {/* Certifications */}
         <ul className="grid sm:grid-cols-3 gap-4 mb-14">
           {certifications.map((certification) => (
             <li key={certification}>
@@ -134,7 +132,6 @@ export function ExperienceSection() {
           ))}
         </ul>
 
-        {/* Roles */}
         <ol className="relative border-l border-border ml-2 space-y-10">
           {roles.map((role) => (
             <li key={`${role.title}-${role.period}`} className="relative pl-6 sm:pl-8">
@@ -172,7 +169,6 @@ export function ExperienceSection() {
           ))}
         </ol>
 
-        {/* Education */}
         <div className="mt-14">
           <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-primary" aria-hidden="true" />

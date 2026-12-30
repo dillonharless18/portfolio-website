@@ -1,5 +1,3 @@
-// Reads the text of the resume PDF that the site serves.
-
 import { readFile } from "node:fs/promises";
 import { extractText, getDocumentProxy } from "unpdf";
 

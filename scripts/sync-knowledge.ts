@@ -1,14 +1,7 @@
-// Makes the chat's database hold exactly the current resume (the text of the PDF,
-// as one document) and the entries in content/knowledge.md (each one embedded for
-// search). Run it after changing either:
-//
+// Usage:
 //   npm run knowledge:sync              apply the changes
 //   npm run knowledge:sync -- --dry-run show what would change, write nothing
-//
-// It needs DATABASE_URL and OPENAI_API_KEY (read from .env.local when present;
-// `npx vercel env pull .env.local --environment=production` creates that file).
-// Only entries that are new get embedded, so a rerun with no changes is free.
-// Entries added by hand through the admin chat are left alone.
+// Needs DATABASE_URL and OPENAI_API_KEY (.env.local is read when present).
 
 import { readFile } from "node:fs/promises";
 import { inArray, like, or } from "drizzle-orm";

@@ -6,11 +6,9 @@ import { createRateLimiter } from '@/lib/rate-limit';
 import { cookies } from "next/headers"
 
 
-// Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
 
-// Limits for visitors, so the chat cannot be used to run up the model bill.
-// Signed-in admins are exempt (they paste long facts into the knowledge base).
+// Visitor limits, so the chat cannot be used to run up the model bill. Admins are exempt.
 const QUESTIONS_PER_WINDOW = 20;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_MESSAGES_PER_REQUEST = 40;

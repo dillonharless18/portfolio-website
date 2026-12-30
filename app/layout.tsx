@@ -7,7 +7,6 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
 import "./globals.css"
 import { site } from "@/lib/site"
-// import { ChatFab } from "@/components/chat-fab"
 
 const pageTitle = `${site.name} | ${site.title}`
 

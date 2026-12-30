@@ -61,7 +61,7 @@ export function ProjectsSection() {
                   width={400}
                   height={300}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  style={{ objectPosition: 'center 20%' }} // 20% from top
+                  style={{ objectPosition: 'center 20%' }}
                 />
               </div>
 

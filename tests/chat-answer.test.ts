@@ -34,8 +34,7 @@ const searchCall = (question: string) =>
 
 type ModelReply = Awaited<ReturnType<LanguageModelV2["doStream"]>>
 
-// A model that records what it was sent and replies with whatever `reply` returns.
-// (The SDK ships a fake too, in "ai/test", but loading it needs the msw package.)
+// The SDK ships its own fake in "ai/test", but loading it needs the msw package.
 const fakeModel = (reply: () => ModelReply) => {
   const calls: LanguageModelV2CallOptions[] = []
   const model: LanguageModelV2 = {
@@ -56,7 +55,6 @@ const fakeModel = (reply: () => ModelReply) => {
 
 const question = (text: string): UIMessage[] => [{ id: "m1", role: "user", parts: [{ type: "text", text }] }]
 
-// Fake ports: a resume that loads, a search that finds nothing, and a model that answers.
 const fakePorts = (overrides: Partial<ChatPorts> = {}): ChatPorts => ({
   model: fakeModel(() => textAnswer(ANSWER)).model,
   loadResume: async () => RESUME,

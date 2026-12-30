@@ -1,19 +1,13 @@
-// The chat's answering logic: the prompt, the tools the model may call, and what a
-// visitor sees when something fails. Everything it needs from outside arrives through
-// ChatPorts, so it runs the same with the real model and database or with fakes.
-
 import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage } from 'ai';
 import z from 'zod';
 import type { ChatPorts } from './ports';
 
-// Sent to the browser when the chat cannot answer (the chat page recognises it).
+// The chat page matches this exact text.
 export const CHAT_UNAVAILABLE = 'The AI is unavailable right now.';
 
-// Caps the length of a visitor's answer, so the chat cannot be used to run up the model bill.
-// Signed-in admins are exempt.
+// Visitors only, to cap the model bill.
 export const MAX_OUTPUT_TOKENS = 800;
 
-// How many times the model may go back and forth with its tools for one question.
 const MAX_STEPS = 5;
 
 const systemPrompt = (resume: string) => `You are the AI assistant on Dillon Harless's portfolio site. Visitors, often recruiters and hiring managers, ask you about Dillon.
@@ -81,6 +75,5 @@ export const answerChat = async (
     },
   });
 
-  // The real error is logged by onError above; visitors only see this text.
   return result.toUIMessageStreamResponse({ onError: () => CHAT_UNAVAILABLE });
 };

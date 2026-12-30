@@ -9,7 +9,7 @@ chat sees only a handful of entries per question. Headings and other lines are i
 ## Career path
 
 - Dillon started his career as the sole developer building Alexa skills, then grew into a full-stack and cloud engineer working for both startups and large corporations
-- Dillon was hired by CORE together with a friend to build COREConnect from scratch, and about nine months in he hired three offshore developers to help as the product grew
+- Dillon was hired by CORE together with a friend to build COREConnect from scratch, and about nine months in he hired three developers to help as the product grew
 - Dillon's CORE work was disaster response software: mostly natural disasters, but really any situation where real people need help
 - At CORE, "duplicative work" meant that people needing help, and the people helping them, kept submitting the same information to several different organizations, which COREConnect removed
 - Dillon told AWS about CloudFruit when he was hired, and AWS approved it as long as it didn't interfere with his work there
@@ -46,7 +46,7 @@ chat sees only a handful of entries per question. Headings and other lines are i
 
 ## CloudFruit
 
-- CloudFruit had three co-founders, and Dillon led its three offshore developers
+- CloudFruit had three co-founders, and Dillon led its three developers
 - Besides engineering, Dillon handled much of CloudFruit's business side: he led internal budget calls and almost all client-facing requirements gathering and scoping
 - CloudFruit's main client was a company of roughly 200 people, and Dillon's ERP gave them visibility into everything from logistics to their actual operating cash
 - The data in Dillon's ERP made possible a separate project planning tool that CloudFruit also built for the same client
@@ -65,7 +65,7 @@ chat sees only a handful of entries per question. Headings and other lines are i
 
 ## New Hanover Regional Medical Center
 
-- At New Hanover Regional Medical Center, an offshore team had proposed a DynamoDB design that caused a full scan on every query
+- At New Hanover Regional Medical Center, another team had proposed a DynamoDB design that caused a full scan on every query
 - Dillon studied Rick Houlihan's AWS re:Invent talks on DynamoDB, then redesigned the data model with composite keys and the right global secondary indexes so queries replaced scans, saving about $20,000 a month
 - The cryptocurrency rewards app Dillon built at New Hanover Regional Medical Center was for the hospital's employees, about 7,000 people
 - Dillon's Alexa skills helped nurses with hourly rounding and gave patients a way to give feedback about their hospital stay

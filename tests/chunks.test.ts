@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import { generateChunks } from "../lib/ai/chunks"
 
 const FIRST_FACT = "Dillon co-founded CloudFruit."
-const SECOND_FACT = "He led three offshore developers."
+const SECOND_FACT = "He led three developers."
 
 test("each line of a knowledge entry becomes one chunk", () => {
   const entry = `${FIRST_FACT}\n${SECOND_FACT}`

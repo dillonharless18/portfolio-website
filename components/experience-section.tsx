@@ -103,9 +103,11 @@ const roles: Role[] = [
   },
 ]
 
+const UNIVERSITY = "University of North Carolina Wilmington"
+
 const education = [
-  { degree: "M.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "May 2022" },
-  { degree: "B.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "2017" },
+  { degree: "M.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "May 2022" },
+  { degree: "B.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "2017" },
 ]
 
 export function ExperienceSection() {

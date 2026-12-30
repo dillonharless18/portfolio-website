@@ -4,8 +4,10 @@ import { findRelevantContent } from '@/lib/ai/embedding';
 import { loadResume } from '@/lib/ai/resume-document';
 import type { ChatPorts } from './ports';
 
+const CHAT_MODEL = 'gpt-4o';
+
 export const productionPorts: ChatPorts = {
-  model: openai('gpt-4o'),
+  model: openai(CHAT_MODEL),
   loadResume,
   searchKnowledge: findRelevantContent,
   addKnowledge: content => createResource({ content }),

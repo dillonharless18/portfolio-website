@@ -3,7 +3,7 @@ import { openai } from '@ai-sdk/openai';
 import { convertToModelMessages, streamText, tool, UIMessage, stepCountIs } from 'ai';
 import z from 'zod';
 import { findRelevantContent } from '@/lib/ai/embedding';
-import { RESUME_TEXT } from '@/lib/ai/resume';
+import { loadResume } from '@/lib/ai/resume-document';
 import { ADMIN_COOKIE, isAdminSession } from '@/lib/admin-session';
 import { createRateLimiter } from '@/lib/rate-limit';
 import { cookies } from "next/headers"
@@ -26,14 +26,16 @@ const CHAT_UNAVAILABLE = 'The AI is unavailable right now.';
 
 const checkRateLimit = createRateLimiter({ limit: QUESTIONS_PER_WINDOW, windowMs: WINDOW_MS });
 
-const SYSTEM_PROMPT = `You are the AI assistant on Dillon Harless's portfolio site. Visitors, often recruiters and hiring managers, ask you about Dillon.
+const systemPrompt = (resume: string) => `You are the AI assistant on Dillon Harless's portfolio site. Visitors, often recruiters and hiring managers, ask you about Dillon.
 
 You have two sources of information about him:
 1. His current resume, included below between <resume> tags. It is the most up-to-date source.
-2. Your knowledge base, searched with the getInformation tool. It holds extra details that may not be on the resume.
+2. Your knowledge base, searched with the getInformation tool. It holds extra details that are not on the resume.
 
-Check your knowledge base before answering any questions, then answer from the resume and whatever the tool returned.
-If the two disagree, trust the resume. If the knowledge base returns nothing or fails, answer from the resume alone.
+Check your knowledge base before answering any question, then answer from the resume and whatever the tool returned.
+Search with a full question that names Dillon, not keywords: full sentences find better matches.
+If the two sources disagree, trust the resume. If the knowledge base returns nothing or fails, answer from the resume alone.
+Each knowledge-base entry is about the employer or project it names. Never credit work to a different employer than the entry names: a company can be both a former employer and a technology he used somewhere else.
 Only respond to questions using information from these two sources.
 Assume all the information available to you is about Dillon Harless, even if a piece of information doesn't mention his name.
 If neither source has the answer, respond, "Sorry, I'm using Dillon's resume and a process called RAG to answer questions about him, and I can only answer questions that he has given me information about!"
@@ -42,7 +44,7 @@ Refer to Dillon in the third person. Keep answers short: a few sentences, or a s
 Write plain text only, with no Markdown (no asterisks, pound signs or backticks); the page shows your text exactly as written.
 
 <resume>
-${RESUME_TEXT}
+${resume}
 </resume>`;
 
 const textLength = (message: UIMessage) =>
@@ -95,9 +97,17 @@ export async function POST(req: Request) {
     }
   }
 
+  let resume: string;
+  try {
+    resume = await loadResume();
+  } catch (error) {
+    console.error('chat error: could not load the resume from the database:', error);
+    return new Response(CHAT_UNAVAILABLE, { status: 503 });
+  }
+
   const result = streamText({
     model: openai('gpt-4o'),
-    system: SYSTEM_PROMPT,
+    system: systemPrompt(resume),
     messages: convertToModelMessages(messages),
     stopWhen: [stepCountIs(5)],
     ...(!isAdmin && { maxOutputTokens: MAX_OUTPUT_TOKENS }),
@@ -116,9 +126,9 @@ export async function POST(req: Request) {
         })
       }),
       getInformation: tool({
-        description: `get information from your knowledge base to answer questions.`,
+        description: `search your knowledge base about Dillon; returns the most relevant entries.`,
         inputSchema: z.object({
-          question: z.string().describe('the users question'),
+          question: z.string().describe('the question to look up, as a full sentence that names Dillon'),
         }),
         execute: async ({ question }) => findRelevantContent(question),
       }),

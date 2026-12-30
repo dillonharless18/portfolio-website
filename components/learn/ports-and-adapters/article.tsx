@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react"
 import { Play } from "lucide-react"
-import { Cite } from "@/components/learn/cite"
+import { ANCHOR_OFFSET, Cite } from "@/components/learn/cite"
 import { SourceList } from "@/components/learn/source-list"
 import { cn } from "@/lib/utils"
 import { scenarios, sources } from "@/lib/learn/ports-and-adapters/data"
@@ -261,7 +261,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
         </p>
       </Section>
 
-      <section id="sources" className="mt-10 scroll-mt-32 border-t pt-6">
+      <section id="sources" className={cn("mt-10 border-t pt-6", ANCHOR_OFFSET)}>
         <h2 className="text-lg font-semibold">Sources</h2>
         <p className="mt-1 mb-4 text-sm text-muted-foreground">
           Each was read for this page. The line under each says what the page takes from it, in the page&rsquo;s
@@ -275,7 +275,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className="mt-9 scroll-mt-32 space-y-3">
+    <section id={id} className={cn("mt-9 space-y-3", ANCHOR_OFFSET)}>
       <h2 className="text-lg font-semibold leading-snug text-balance">{title}</h2>
       {children}
     </section>

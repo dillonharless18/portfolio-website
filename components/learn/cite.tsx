@@ -3,6 +3,9 @@
 import { createContext, useContext } from "react"
 import { citationNumber, type Source } from "@/lib/learn/sources"
 
+/** Keeps a section or source that a link jumps to clear of the bars pinned above it. */
+export const ANCHOR_OFFSET = "scroll-mt-32"
+
 /** The id of a source's entry in the page's Sources list. */
 export const sourceAnchor = (sourceId: string) => `source-${sourceId}`
 

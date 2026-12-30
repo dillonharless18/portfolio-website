@@ -1,5 +1,6 @@
 import { citationNumber, stanceLabels, type Source, type Stance } from "@/lib/learn/sources"
-import { sourceAnchor } from "@/components/learn/cite"
+import { ANCHOR_OFFSET, sourceAnchor } from "@/components/learn/cite"
+import { cn } from "@/lib/utils"
 
 const STANCE_ORDER: Stance[] = ["for", "against", "context"]
 
@@ -21,7 +22,7 @@ export function SourceList({ sources }: { sources: readonly Source[] }) {
                 <li
                   key={source.id}
                   id={sourceAnchor(source.id)}
-                  className="flex scroll-mt-32 gap-2 rounded-md text-sm leading-relaxed target:bg-accent/10"
+                  className={cn("flex gap-2 rounded-md text-sm leading-relaxed target:bg-accent/10", ANCHOR_OFFSET)}
                 >
                   <span className="shrink-0 font-mono text-xs leading-relaxed text-muted-foreground">
                     [{citationNumber(sources, source.id)}]

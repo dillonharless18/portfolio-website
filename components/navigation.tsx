@@ -20,6 +20,9 @@ const navItems = [
 // "/#about" -> "about"; links without a hash (e.g. "/ai") have no section on this page
 const sectionId = (href: string) => href.split("#")[1] ?? ""
 
+// The home page sections that the scroll position can land in.
+const sectionIds = navItems.map((item) => sectionId(item.href)).filter(Boolean)
+
 export function Navigation() {
   const [activeSection, setActiveSection] = useState("home")
   const [isScrolled, setIsScrolled] = useState(false)
@@ -36,8 +39,7 @@ export function Navigation() {
       setIsScrolled(window.scrollY > 50)
 
       // Update active section based on scroll position
-      const sections = navItems.map((item) => sectionId(item.href))
-      const currentSection = sections.find((section) => {
+      const currentSection = sectionIds.find((section) => {
         const element = document.getElementById(section)
         if (element) {
           const rect = element.getBoundingClientRect()

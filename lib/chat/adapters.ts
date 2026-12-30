@@ -4,7 +4,7 @@ import { findRelevantContent } from '@/lib/ai/embedding';
 import { loadResume } from '@/lib/ai/resume-document';
 import type { ChatPorts } from './ports';
 
-const CHAT_MODEL = 'gpt-4o';
+const CHAT_MODEL = 'gpt-6-luna';
 
 export const productionPorts: ChatPorts = {
   model: openai(CHAT_MODEL),

@@ -21,6 +21,8 @@ const MAX_CHARS_PER_USER_MESSAGE = 2000;
 const MAX_REQUEST_CHARS = 200_000;
 const MAX_OUTPUT_TOKENS = 800;
 
+const CONVERSATION_TOO_LONG = 'That conversation is too long. Please refresh the page and start a new one.';
+
 // Sent to the browser when the model call fails (the chat page recognises it).
 const CHAT_UNAVAILABLE = 'The AI is unavailable right now.';
 
@@ -63,7 +65,7 @@ export async function POST(req: Request) {
 
   const body = await req.text();
   if (!isAdmin && body.length > MAX_REQUEST_CHARS) {
-    return new Response('That conversation is too long. Please refresh the page and start a new one.', { status: 413 });
+    return new Response(CONVERSATION_TOO_LONG, { status: 413 });
   }
 
   let messages: unknown;
@@ -78,7 +80,7 @@ export async function POST(req: Request) {
 
   if (!isAdmin) {
     if (messages.length > MAX_MESSAGES_PER_REQUEST) {
-      return new Response('That conversation is too long. Please refresh the page and start a new one.', { status: 413 });
+      return new Response(CONVERSATION_TOO_LONG, { status: 413 });
     }
     const hasOversizedQuestion = messages.some(
       message => message.role === 'user' && textLength(message) > MAX_CHARS_PER_USER_MESSAGE,

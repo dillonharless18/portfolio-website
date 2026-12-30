@@ -21,6 +21,9 @@ const MAX_CHARS_PER_USER_MESSAGE = 2000;
 const MAX_REQUEST_CHARS = 200_000;
 const MAX_OUTPUT_TOKENS = 800;
 
+// Sent to the browser when the model call fails (the chat page recognises it).
+const CHAT_UNAVAILABLE = 'The AI is unavailable right now.';
+
 const checkRateLimit = createRateLimiter({ limit: QUESTIONS_PER_WINDOW, windowMs: WINDOW_MS });
 
 const SYSTEM_PROMPT = `You are the AI assistant on Dillon Harless's portfolio site. Visitors, often recruiters and hiring managers, ask you about Dillon.
@@ -122,5 +125,6 @@ export async function POST(req: Request) {
     },
   });
 
-  return result.toUIMessageStreamResponse();
+  // The real error is logged by onError above; visitors only see this text.
+  return result.toUIMessageStreamResponse({ onError: () => CHAT_UNAVAILABLE });
 }

@@ -28,6 +28,7 @@ const roles: Role[] = [
     note: "Promoted from Software Engineer II in September 2026",
     highlights: [
       "Led large parts of a six-team (~20 engineers), zero-downtime migration of a healthcare client's multi-million-dollar platform, moving business logic out of stored procedures into test-driven .NET",
+      "Served as acting team lead for a 4-engineer team during the lead's extended absence",
       "Cut UI page loads from 30+ second timeouts to under 2 seconds by introducing Redis caching, moving filtering from memory into SQL, and adding paging",
       "Drove AI coding-agent adoption: built an agentic pipeline used by 3 teams and ran weekly workshops for 20-30 engineers",
     ],

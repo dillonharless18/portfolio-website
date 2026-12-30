@@ -3,15 +3,9 @@ import { openai } from '@ai-sdk/openai';
 import { db } from '../db';
 import { cosineDistance, desc, gt, sql } from 'drizzle-orm';
 import { embeddings } from '../db/schema/embeddings';
+import { generateChunks } from './chunks';
 
 const embeddingModel = openai.embedding('text-embedding-ada-002');
-
-const generateChunks = (input: string): string[] => {
-  return input
-    .trim()
-    .split('.')
-    .filter(i => i !== '');
-};
 
 export const generateEmbeddings = async (
   value: string,

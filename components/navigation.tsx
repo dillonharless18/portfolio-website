@@ -14,6 +14,7 @@ const navItems = [
   { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
   { name: "Contact", href: "/#contact" },
+  { name: "Learn", href: "/learn" },
   { name: "AI Chat", href: "/ai" },
 ]
 
@@ -30,9 +31,12 @@ export function Navigation() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  // On the home page the active link follows the scroll position; elsewhere it is the page itself.
+  // On the home page the active link follows the scroll position; elsewhere it is the page itself,
+  // or the section the page sits in ("/learn" on "/learn/ports-and-adapters").
   const isActive = (href: string) =>
-    pathname === "/" ? activeSection === sectionId(href) : href === pathname
+    pathname === "/"
+      ? activeSection === sectionId(href)
+      : pathname === href || pathname.startsWith(`${href}/`)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,12 +76,12 @@ export function Navigation() {
 
           {/* Navigation Links */}
           <div className="hidden lg:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-10 flex items-baseline space-x-4 xl:space-x-8">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive(item.href)
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"

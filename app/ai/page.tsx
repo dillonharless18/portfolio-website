@@ -6,6 +6,7 @@ import { ChevronDown, Loader2, Send } from 'lucide-react';
 import { Navigation } from '@/components/navigation';
 import AdminLogin from '@/components/admin-login';
 import { Button } from '@/components/ui/button';
+import { site } from '@/lib/site';
 
 // Each of these can be answered from the resume alone.
 const SAMPLE_QUESTIONS = [
@@ -35,10 +36,9 @@ const isKnowledgeMatchList = (value: unknown): value is KnowledgeMatch[] =>
 // Messages the chat API writes for visitors; anything else gets a generic apology.
 const VISITOR_ERROR_PREFIXES = ['Too many questions', 'Please keep questions', 'That conversation is too long'];
 
-const friendlyError = (error: Error) =>
-  VISITOR_ERROR_PREFIXES.some(prefix => error.message.startsWith(prefix))
-    ? error.message
-    : 'Sorry, something went wrong. Please try again in a moment.';
+// A limit the visitor hit (worth showing as written), as opposed to the AI being down.
+const limitMessage = (error: Error) =>
+  VISITOR_ERROR_PREFIXES.some(prefix => error.message.startsWith(prefix)) ? error.message : null;
 
 function ToolActivity({ part }: { part: ToolPart }) {
   const isSaving = part.type === 'tool-addResource';
@@ -171,7 +171,19 @@ export default function Chat() {
 
           {error && (
             <p role="alert" className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-500">
-              {friendlyError(error)}
+              {limitMessage(error) ?? (
+                <>
+                  Sorry, my AI isn't available right now. In the meantime, you can{' '}
+                  <a href={site.resume.href} download={site.resume.fileName} className="underline">
+                    download my resume
+                  </a>{' '}
+                  or{' '}
+                  <a href="/#contact" className="underline">
+                    get in touch
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
 

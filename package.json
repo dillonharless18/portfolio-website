@@ -3,8 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "resume:sync": "tsx scripts/sync-resume.ts",
-    "prebuild": "npm run resume:sync",
+    "knowledge:sync": "tsx --env-file-if-exists=.env.local scripts/sync-knowledge.ts",
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",

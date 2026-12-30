@@ -4,29 +4,39 @@ import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Moon, Sun, Download, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
+import { usePathname } from "next/navigation"
 import * as Dialog from "@radix-ui/react-dialog"
+import { site } from "@/lib/site"
 
 const navItems = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
+  { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
-  { name: "Blog", href: "/#blog" },
   { name: "Contact", href: "/#contact" },
   { name: "AI Chat", href: "/ai" },
 ]
+
+// "/#about" -> "about"; links without a hash (e.g. "/ai") have no section on this page
+const sectionId = (href: string) => href.split("#")[1] ?? ""
 
 export function Navigation() {
   const [activeSection, setActiveSection] = useState("home")
   const [isScrolled, setIsScrolled] = useState(false)
   const { theme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  // On the home page the active link follows the scroll position; elsewhere it is the page itself.
+  const isActive = (href: string) =>
+    pathname === "/" ? activeSection === sectionId(href) : href === pathname
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
 
       // Update active section based on scroll position
-      const sections = navItems.map((item) => item.href.slice(1))
+      const sections = navItems.map((item) => sectionId(item.href))
       const currentSection = sections.find((section) => {
         const element = document.getElementById(section)
         if (element) {
@@ -66,7 +76,7 @@ export function Navigation() {
                   key={item.name}
                   href={item.href}
                   className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                    activeSection === item.href.slice(1)
+                    isActive(item.href)
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
@@ -96,7 +106,7 @@ export function Navigation() {
             </Button>
 
             <Button variant="outline" size="sm" className="hidden sm:flex bg-transparent" asChild>
-              <a href="/Dillon-Harless-Resume.pdf" download="Dillon-Harless-Resume.pdf">
+              <a href={site.resume.href} download={site.resume.fileName}>
                 <Download className="w-4 h-4 mr-2" />
                 Download CV
               </a>
@@ -117,13 +127,12 @@ export function Navigation() {
               </Button>
             </div>
             <div className="flex flex-col space-y-3">
-              <a href="/#home" className="py-2" onClick={() => setOpen(false)}>Home</a>
-              <a href="/#about" className="py-2" onClick={() => setOpen(false)}>About</a>
-              <a href="/#projects" className="py-2" onClick={() => setOpen(false)}>Projects</a>
-              <a href="/#blog" className="py-2" onClick={() => setOpen(false)}>Blog</a>
-              <a href="/#contact" className="py-2" onClick={() => setOpen(false)}>Contact</a>
-              <a href="/ai" className="py-2" onClick={() => setOpen(false)}>AI Chat</a>
-              <a href="/Dillon-Harless-Resume.pdf" download className="py-2">Download CV</a>
+              {navItems.map((item) => (
+                <a key={item.name} href={item.href} className="py-2" onClick={() => setOpen(false)}>
+                  {item.name}
+                </a>
+              ))}
+              <a href={site.resume.href} download className="py-2">Download CV</a>
             </div>
           </Dialog.Content>
         </Dialog.Portal>

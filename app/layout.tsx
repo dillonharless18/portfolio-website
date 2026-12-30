@@ -6,12 +6,29 @@ import { Analytics } from "@vercel/analytics/next"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Suspense } from "react"
 import "./globals.css"
+import { site } from "@/lib/site"
 // import { ChatFab } from "@/components/chat-fab"
 
+const pageTitle = `${site.name} | ${site.title}`
+
 export const metadata: Metadata = {
-  title: "Dillon Harless - Fullstack Engineer",
-  description: "Fullstack Developer Portfolio - Building modern web applications with cutting-edge technologies",
-  generator: "v0.app",
+  metadataBase: new URL(site.url),
+  title: pageTitle,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: site.name,
+    title: pageTitle,
+    description: site.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: site.description,
+  },
 }
 
 export default function RootLayout({

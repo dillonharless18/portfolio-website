@@ -7,7 +7,6 @@ import { generateChunks } from './chunks';
 
 const embeddingModel = openai.embedding('text-embedding-ada-002');
 
-// Search: how alike a chunk must be to the question, and how many chunks come back.
 const MIN_SIMILARITY = 0.5;
 const MAX_RESULTS = 8;
 

@@ -2,7 +2,6 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Image from "next/image"
 
-// Grouped the same way as the resume's Skills section.
 const skillGroups = [
   { label: "Languages", skills: ["TypeScript", "Python", "Java", "C#", "SQL"] },
   { label: "Frameworks", skills: ["React", "Next.js", "Node.js", "GraphQL", ".NET", "ASP.NET Core"] },
@@ -26,7 +25,6 @@ export function AboutSection() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
           <div className="space-y-6">
             <div className="space-y-4">
               <p className="text-lg leading-relaxed text-pretty">
@@ -45,7 +43,6 @@ export function AboutSection() {
               </p>
             </div>
 
-            {/* Skills */}
             <div className="space-y-4">
               <h3 className="text-xl font-semibold">Technologies I work with</h3>
               <dl className="space-y-3">
@@ -67,7 +64,6 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Image */}
           <div className="relative">
             <Card className="overflow-hidden">
               <div className="aspect-square relative">

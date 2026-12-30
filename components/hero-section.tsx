@@ -12,7 +12,6 @@ export function HeroSection() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center">
-          {/* Profile Image */}
           <div className="mb-8">
             <div className="relative w-48 h-48 mx-auto mb-8">
               <Image
@@ -25,7 +24,6 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Main Content */}
           <div className="space-y-6">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-balance">
               Hi, I'm <span className="text-primary">{site.name}</span>
@@ -41,7 +39,6 @@ export function HeroSection() {
               <a href="/ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 underline hover:no-underline transition-all duration-200">Ask my AI about me!</a>
             </p>
 
-            {/* Social Links */}
             <div className="flex items-center justify-center space-x-6 pt-4">
               <Button variant="ghost" size="icon" className="w-12 h-12" asChild>
                 <a href={site.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -55,7 +52,6 @@ export function HeroSection() {
               </Button>
             </div>
 
-            {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
               <Button size="lg" className="w-full sm:w-auto" asChild>
                 <a href="#experience">View My Experience</a>

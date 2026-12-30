@@ -1,9 +1,4 @@
-// Decides what `npm run knowledge:sync` has to change in the database so that it
-// holds exactly the current resume and the entries in content/knowledge.md.
-//
-// Rows the sync owns are recognised by their id, derived from their text:
-//   "resume:…"     the whole resume, one row, read by the chat on every question
-//   "knowledge:…"  one searchable entry each
+// Rows the sync owns are recognised by their id ("resume:…", "knowledge:…").
 // Rows added by hand through the admin chat have random ids and are never touched.
 
 import { createHash } from "node:crypto";
@@ -19,7 +14,6 @@ export const isSyncedId = (id: string) => SOURCES.some(source => id.startsWith(`
 export const chunkId = (source: ChunkSource, content: string) =>
   `${source}:${createHash("sha256").update(content).digest("hex").slice(0, 16)}`;
 
-// One entry per line that starts with "- ". Headings and notes are ignored.
 export const knowledgeEntries = (file: string): string[] =>
   file
     .split("\n")

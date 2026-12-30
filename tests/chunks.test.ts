@@ -2,10 +2,13 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import { generateChunks } from "../lib/ai/chunks"
 
-test("each line of a knowledge entry becomes one chunk", () => {
-  const entry = "Dillon co-founded CloudFruit.\nHe led three offshore developers."
+const FIRST_FACT = "Dillon co-founded CloudFruit."
+const SECOND_FACT = "He led three offshore developers."
 
-  assert.deepEqual(generateChunks(entry), ["Dillon co-founded CloudFruit.", "He led three offshore developers."])
+test("each line of a knowledge entry becomes one chunk", () => {
+  const entry = `${FIRST_FACT}\n${SECOND_FACT}`
+
+  assert.deepEqual(generateChunks(entry), [FIRST_FACT, SECOND_FACT])
 })
 
 test("periods inside a line do not split it", () => {

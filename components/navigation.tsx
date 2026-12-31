@@ -14,10 +14,14 @@ const navItems = [
   { name: "Experience", href: "/#experience" },
   { name: "Projects", href: "/#projects" },
   { name: "Contact", href: "/#contact" },
+  { name: "Learn", href: "/learn" },
   { name: "AI Chat", href: "/ai" },
 ]
 
 const sectionId = (href: string) => href.split("#")[1] ?? ""
+
+// The home page sections that the scroll position can land in.
+const sectionIds = navItems.map((item) => sectionId(item.href)).filter(Boolean)
 
 export function Navigation() {
   const [activeSection, setActiveSection] = useState("home")
@@ -27,14 +31,15 @@ export function Navigation() {
   const pathname = usePathname()
 
   const isActive = (href: string) =>
-    pathname === "/" ? activeSection === sectionId(href) : href === pathname
+    pathname === "/"
+      ? activeSection === sectionId(href)
+      : pathname === href || pathname.startsWith(`${href}/`)
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
 
-      const sections = navItems.map((item) => sectionId(item.href))
-      const currentSection = sections.find((section) => {
+      const currentSection = sectionIds.find((section) => {
         const element = document.getElementById(section)
         if (element) {
           const rect = element.getBoundingClientRect()
@@ -65,12 +70,12 @@ export function Navigation() {
           </div>
 
           <div className="hidden lg:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-10 flex items-baseline space-x-4 xl:space-x-8">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
+                  className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                     isActive(item.href)
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"

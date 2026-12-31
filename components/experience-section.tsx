@@ -29,7 +29,7 @@ const roles: Role[] = [
       "Led large parts of a six-team (~20 engineers), zero-downtime migration of a healthcare client's multi-million-dollar platform, moving business logic out of stored procedures into test-driven .NET",
       "Served as acting team lead for a 4-engineer team during the lead's extended absence",
       "Cut UI page loads from 30+ second timeouts to under 2 seconds by introducing Redis caching, moving filtering from memory into SQL, and adding paging",
-      "Drove AI coding-agent adoption: built an agentic pipeline used by 3 teams and ran weekly workshops for 20-30 engineers",
+      "Drove AI coding-agent adoption: built an agentic pipeline used by 3 teams and shared processes at weekly workshops for 20-30 engineers",
     ],
     stack: ["C#", ".NET", "SQL Server", "Redis", "React", "TypeScript", "Azure", "Terraform"],
   },
@@ -103,9 +103,11 @@ const roles: Role[] = [
   },
 ]
 
+const UNIVERSITY = "University of North Carolina Wilmington"
+
 const education = [
-  { degree: "M.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "May 2022" },
-  { degree: "B.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "2017" },
+  { degree: "M.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "May 2022" },
+  { degree: "B.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "2017" },
 ]
 
 export function ExperienceSection() {

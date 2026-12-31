@@ -44,6 +44,8 @@ export function PortsAndAdaptersLesson() {
   const [pane, setPane] = useState<Pane>("article")
   const [articleCollapsed, setArticleCollapsed] = useState(false)
   const [activeScenarioId, setActiveScenarioId] = useState(scenarios[0].id)
+  // Counts the article's "Try it" clicks, so the playground can answer one that changes nothing else.
+  const [tryCount, setTryCount] = useState(0)
   const sideBySide = useSideBySide()
   const articleRef = useRef<HTMLDivElement>(null)
   const playgroundRef = useRef<HTMLDivElement>(null)
@@ -119,6 +121,7 @@ export function PortsAndAdaptersLesson() {
 
   const tryScenario = (scenarioId: string) => {
     setActiveScenarioId(scenarioId)
+    setTryCount((count) => count + 1)
     if (isSideBySide()) {
       playgroundRef.current?.scrollTo({ top: 0, behavior: "smooth" })
       return
@@ -185,7 +188,11 @@ export function PortsAndAdaptersLesson() {
             {...scrollPaneProps}
             className={cn(pane !== "playground" && "hidden xl:block", scrollPaneClass, "xl:pt-4 xl:pr-1 xl:pb-6")}
           >
-            <Playground activeScenarioId={activeScenarioId} onScenarioChange={setActiveScenarioId} />
+            <Playground
+              activeScenarioId={activeScenarioId}
+              onScenarioChange={setActiveScenarioId}
+              attention={tryCount}
+            />
           </div>
         </div>
       </div>

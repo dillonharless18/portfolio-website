@@ -66,13 +66,22 @@ const isCoreToVendor = (edge: Edge, extraTiles: Tile[]) => {
   return edge.kind === "uses" && from?.home === "core" && to?.kind === "vendor"
 }
 
+// How long the scenario panel stays outlined after the article sends the reader to it.
+const SCENARIO_HIGHLIGHT_MS = 1400
+
 interface PlaygroundProps {
   activeScenarioId: string
   onScenarioChange: (scenarioId: string) => void
+  /**
+   * Goes up each time the article's "Try it" sends the reader here. The scenario panel is outlined for a
+   * moment in answer, because the scenario asked for may already be the one showing.
+   */
+  attention: number
 }
 
 /** The board: move tiles between zones and watch what a change scenario touches. */
-export function Playground({ activeScenarioId, onScenarioChange }: PlaygroundProps) {
+export function Playground({ activeScenarioId, onScenarioChange, attention }: PlaygroundProps) {
+  const [scenarioHighlighted, setScenarioHighlighted] = useState(false)
   const [design, setDesign] = useState<Design>(directDesign)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [draggingId, setDraggingId] = useState<string | null>(null)
@@ -92,6 +101,13 @@ export function Playground({ activeScenarioId, onScenarioChange }: PlaygroundPro
   const cost = designCost(design)
   const notices = designNotices(design)
   const isBlocked = result.openPorts.length > 0
+
+  useEffect(() => {
+    if (attention === 0) return
+    setScenarioHighlighted(true)
+    const timer = window.setTimeout(() => setScenarioHighlighted(false), SCENARIO_HIGHLIGHT_MS)
+    return () => window.clearTimeout(timer)
+  }, [attention])
 
   // A message describes the last move, so it goes when the visitor turns to another scenario.
   useEffect(() => {
@@ -267,6 +283,7 @@ export function Playground({ activeScenarioId, onScenarioChange }: PlaygroundPro
         notices={notices}
         isBlocked={isBlocked}
         isStartingDesign={design.placed.length === 0}
+        highlighted={scenarioHighlighted}
         onScenarioChange={onScenarioChange}
       />
 
@@ -497,6 +514,8 @@ interface ScenarioPanelProps {
   notices: string[]
   isBlocked: boolean
   isStartingDesign: boolean
+  /** Outlined for a moment, to show where the article's "Try it" landed. */
+  highlighted: boolean
   onScenarioChange: (scenarioId: string) => void
 }
 
@@ -508,13 +527,20 @@ function ScenarioPanel({
   notices,
   isBlocked,
   isStartingDesign,
+  highlighted,
   onScenarioChange,
 }: ScenarioPanelProps) {
   const navigation = useLearnNavigation()
   const verdict = scenario.verdicts[result.outcome]
 
   return (
-    <div className="rounded-xl border bg-card p-3 shadow-sm">
+    <div
+      data-scenario-panel
+      className={cn(
+        "rounded-xl border bg-card p-3 shadow-sm ring-primary transition-shadow duration-500",
+        highlighted ? "ring-2" : "ring-0",
+      )}
+    >
       <div role="group" aria-label="Change scenarios" className="flex flex-wrap gap-1.5">
         {scenarios.map((each, index) => (
           <button

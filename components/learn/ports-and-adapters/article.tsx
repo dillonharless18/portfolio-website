@@ -10,6 +10,8 @@ import { scenarios, sources } from "@/lib/learn/ports-and-adapters/data"
 // Written to local_documentation/learn-section/writing-guide.md. The reader: a working developer who has
 // called a vendor's client from business rules, has heard "ports and adapters" and "dependency inversion",
 // and has been told both that interfaces are essential and that they are clutter.
+// The article informs in a plain, impersonal voice: it does not stage a scene around the reader, and it does
+// not talk about itself as "this page".
 
 interface ArticleProps {
   activeScenarioId: string
@@ -57,13 +59,18 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
           When is an interface worth its cost?
         </h1>
         <p className="mt-3 text-muted-foreground">
-          Your order code calls Stripe. One reviewer tells you to put an interface in between. Another says an
-          interface with one implementation is clutter. Each can quote a well-known engineer. This page sets the
-          two arguments side by side, and the playground lets you test both on a small codebase.
+          Ports and adapters, also called hexagonal architecture, keeps an application&rsquo;s business rules
+          apart from the outside systems they use, such as a payment provider or a database. The rules call an
+          interface, called a port, and a separate class behind the port calls the vendor.
+        </p>
+        <p className="mt-3 text-muted-foreground">
+          The article explains how the pattern works, then gives the argument for it and the argument about what
+          an interface costs, each from the engineers who made it. The playground lets you test the main claims
+          on a small codebase.
         </p>
         <p className="mt-3">
-          This page&rsquo;s answer, argued below: a port tends to pay where your code meets something you do not
-          control, and to cost where it only repeats your own code.
+          In short: a port tends to pay where your code meets something you do not control, and to cost where it
+          only repeats your own code.
         </p>
       </header>
 
@@ -87,7 +94,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
           also wanted to build and test it apart from its devices and databases.
           <C ids={["cockburn-2005"]} />
         </p>
-        <p>This page shows the pattern as two kinds of file.</p>
+        <p>In the playground the pattern is two kinds of file.</p>
         <p>
           A <strong>port</strong> is an interface that belongs to the business rules. It names what they need in
           their own words. <Code>PaymentGateway.charge(amount, card)</Code> does not mention Stripe.
@@ -137,8 +144,8 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
 
       <Section id="testing" title="A port lets a test run without the vendor">
         <p>
-          You want a test of <Code>placeOrder</Code> that runs without a live database. Cockburn&rsquo;s article
-          gives the way: put a second adapter on the database port, one that keeps its data in memory.
+          A port also lets a test of <Code>placeOrder</Code> run without a live database. Cockburn&rsquo;s
+          article gives the way: put a second adapter on the database port, one that keeps its data in memory.
           <C ids={["cockburn-2005"]} /> Martin Fowler, using Gerard Meszaros&rsquo;s vocabulary, calls such a
           stand-in a <strong>fake</strong>: a working implementation that takes a shortcut.
           <C ids={["fowler-test-double"]} />
@@ -186,7 +193,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
           method adds complexity through its interface. A module with little behind its interface, which he
           calls shallow, can cost more to learn than it saves.
           <C ids={["ousterhout-2018"]} /> His notes are about design in general and never mention this pattern.
-          Applying them to ports is this page&rsquo;s step, not his.
+          He does not apply them to ports; this article does.
         </p>
         <p>
           <strong>One implementation is a warning sign.</strong> Fowler dislikes giving every class a matching
@@ -239,7 +246,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
 
         <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            This page&rsquo;s own reading, not a quotation
+            In summary
           </p>
           <p className="mt-2 font-medium">A port is a bet about where change will come from.</p>
           <p className="mt-2">In the playground the bet pays in three scenarios, when the other side is:</p>
@@ -256,16 +263,15 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
         </div>
 
         <p className="text-sm text-muted-foreground">
-          The counts in the playground come from this page&rsquo;s model of one small codebase. They show the
-          shape of the trade. They are not measurements, and none of the sources gives these numbers.
+          The counts in the playground come from a model of one small codebase, built for this exercise. They
+          show the shape of the trade. They are not measurements, and none of the sources gives these numbers.
         </p>
       </Section>
 
       <section id="sources" className={cn("mt-10 border-t pt-6", ANCHOR_OFFSET)}>
         <h2 className="text-lg font-semibold">Sources</h2>
         <p className="mt-1 mb-4 text-sm text-muted-foreground">
-          Each was read for this page. The line under each says what the page takes from it, in the page&rsquo;s
-          words.
+          Each was read for this article. The line under each is a paraphrase of what the article takes from it.
         </p>
         <SourceList sources={sources} />
       </section>

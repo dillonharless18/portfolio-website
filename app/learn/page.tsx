@@ -25,9 +25,9 @@ export default function LearnIndex() {
       <main className="mx-auto w-full max-w-4xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight">Learn</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground text-pretty">
-          Exercises on software design questions I wanted a straight answer to. Each one pairs a short article
-          with a playground, so you can check the argument yourself, and each is built from named sources,
-          including the ones that disagree.
+          Interactive exercises on software design. Each one pairs a short article with a playground that
+          tests the article&rsquo;s argument, and each is built from named sources, including the ones that
+          disagree.
         </p>
 
         <ul className="mt-10 grid gap-6">

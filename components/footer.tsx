@@ -7,7 +7,6 @@ export function Footer() {
     <footer className="bg-background border-t border-border py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8">
-          {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <span className="text-2xl font-bold">DH</span>
@@ -18,7 +17,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
           <div className="space-y-4">
             <h3 className="font-semibold">Quick Links</h3>
             <div className="space-y-2">
@@ -37,7 +35,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Social */}
           <div className="space-y-4">
             <h3 className="font-semibold">Connect</h3>
             <div className="flex gap-2">

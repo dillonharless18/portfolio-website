@@ -2,8 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Award, GraduationCap } from "lucide-react"
 
-// Curated from the resume PDF in public/ (the AI chat reads the full resume; this is the short version).
-// Update it by hand when the resume changes.
+// Curated by hand from the resume PDF in public/. Update it when the resume changes.
 
 const certifications = [
   "AWS Certified Solutions Architect - Professional",
@@ -30,7 +29,7 @@ const roles: Role[] = [
       "Led large parts of a six-team (~20 engineers), zero-downtime migration of a healthcare client's multi-million-dollar platform, moving business logic out of stored procedures into test-driven .NET",
       "Served as acting team lead for a 4-engineer team during the lead's extended absence",
       "Cut UI page loads from 30+ second timeouts to under 2 seconds by introducing Redis caching, moving filtering from memory into SQL, and adding paging",
-      "Drove AI coding-agent adoption: built an agentic pipeline used by 3 teams and ran weekly workshops for 20-30 engineers",
+      "Drove AI coding-agent adoption: built an agentic pipeline used by 3 teams and shared processes at weekly workshops for 20-30 engineers",
     ],
     stack: ["C#", ".NET", "SQL Server", "Redis", "React", "TypeScript", "Azure", "Terraform"],
   },
@@ -57,7 +56,7 @@ const roles: Role[] = [
     period: "October 2022 - April 2024",
     note: "Concurrent with AWS; full-time from October 2023",
     highlights: [
-      "Co-founded a software company with two partners and led three offshore developers using Scrum and TDD, building custom ERP and planning software for a roughly 200-person client",
+      "Co-founded a software company with two partners and led three developers using Scrum and TDD, building custom ERP and planning software for a roughly 200-person client",
       "Architected and built a three-module ERP integrating AI-driven OCR and QuickBooks Desktop",
       "Cut time to deploy a fully permissioned API endpoint by about 70% by creating a serverless API framework on AWS CDK",
     ],
@@ -80,7 +79,7 @@ const roles: Role[] = [
     period: "June 2021 - October 2022",
     highlights: [
       "Co-built COREConnect, a disaster response platform that let people in need and the responders helping them share information once instead of resubmitting it to several organizations, cutting duplicative work by up to 90%",
-      "Hired and led three offshore developers as the product grew, running the team with Scrum",
+      "Hired and led three developers as the product grew, running the team with Scrum",
       "Architected, developed, and deployed the serverless application with infrastructure as code (AWS CDK) and CI/CD",
     ],
     stack: ["TypeScript", "React", "Next.js", "GraphQL", "AWS CDK", "PostgreSQL"],
@@ -104,9 +103,11 @@ const roles: Role[] = [
   },
 ]
 
+const UNIVERSITY = "University of North Carolina Wilmington"
+
 const education = [
-  { degree: "M.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "May 2022" },
-  { degree: "B.S. in Computer Science and Information Systems", school: "University of North Carolina Wilmington", year: "2017" },
+  { degree: "M.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "May 2022" },
+  { degree: "B.S. in Computer Science and Information Systems", school: UNIVERSITY, year: "2017" },
 ]
 
 export function ExperienceSection() {
@@ -120,7 +121,6 @@ export function ExperienceSection() {
           </p>
         </div>
 
-        {/* Certifications */}
         <ul className="grid sm:grid-cols-3 gap-4 mb-14">
           {certifications.map((certification) => (
             <li key={certification}>
@@ -134,7 +134,6 @@ export function ExperienceSection() {
           ))}
         </ul>
 
-        {/* Roles */}
         <ol className="relative border-l border-border ml-2 space-y-10">
           {roles.map((role) => (
             <li key={`${role.title}-${role.period}`} className="relative pl-6 sm:pl-8">
@@ -172,7 +171,6 @@ export function ExperienceSection() {
           ))}
         </ol>
 
-        {/* Education */}
         <div className="mt-14">
           <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-primary" aria-hidden="true" />

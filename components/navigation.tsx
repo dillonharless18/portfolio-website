@@ -18,7 +18,6 @@ const navItems = [
   { name: "AI Chat", href: "/ai" },
 ]
 
-// "/#about" -> "about"; links without a hash (e.g. "/ai") have no section on this page
 const sectionId = (href: string) => href.split("#")[1] ?? ""
 
 // The home page sections that the scroll position can land in.
@@ -31,8 +30,6 @@ export function Navigation() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  // On the home page the active link follows the scroll position; elsewhere it is the page itself,
-  // or the section the page sits in ("/learn" on "/learn/ports-and-adapters").
   const isActive = (href: string) =>
     pathname === "/"
       ? activeSection === sectionId(href)
@@ -42,7 +39,6 @@ export function Navigation() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
 
-      // Update active section based on scroll position
       const currentSection = sectionIds.find((section) => {
         const element = document.getElementById(section)
         if (element) {
@@ -69,12 +65,10 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <div className="flex-shrink-0">
             <span className="text-2xl font-bold text-foreground">DH</span>
           </div>
 
-          {/* Navigation Links */}
           <div className="hidden lg:block">
             <div className="ml-10 flex items-baseline space-x-4 xl:space-x-8">
               {navItems.map((item) => (
@@ -93,7 +87,6 @@ export function Navigation() {
             </div>
           </div>
 
-          {/* Right side buttons */}
           <div className="flex items-center space-x-4">
             <Button
               variant="ghost"

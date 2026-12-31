@@ -1,49 +1,23 @@
-import { createResource } from '@/lib/actions/resources';
-import { openai } from '@ai-sdk/openai';
-import { convertToModelMessages, streamText, tool, UIMessage, stepCountIs } from 'ai';
-import z from 'zod';
-import { findRelevantContent } from '@/lib/ai/embedding';
-import { RESUME_TEXT } from '@/lib/ai/resume';
+import { UIMessage } from 'ai';
+import { answerChat } from '@/lib/chat/answer';
+import { productionPorts } from '@/lib/chat/adapters';
 import { ADMIN_COOKIE, isAdminSession } from '@/lib/admin-session';
 import { createRateLimiter } from '@/lib/rate-limit';
 import { cookies } from "next/headers"
 
 
-// Allow streaming responses up to 30 seconds
 export const maxDuration = 30;
 
-// Limits for visitors, so the chat cannot be used to run up the model bill.
-// Signed-in admins are exempt (they paste long facts into the knowledge base).
+// Visitor limits, so the chat cannot be used to run up the model bill. Admins are exempt.
 const QUESTIONS_PER_WINDOW = 20;
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_MESSAGES_PER_REQUEST = 40;
 const MAX_CHARS_PER_USER_MESSAGE = 2000;
 const MAX_REQUEST_CHARS = 200_000;
-const MAX_OUTPUT_TOKENS = 800;
 
-// Sent to the browser when the model call fails (the chat page recognises it).
-const CHAT_UNAVAILABLE = 'The AI is unavailable right now.';
+const CONVERSATION_TOO_LONG = 'That conversation is too long. Please refresh the page and start a new one.';
 
 const checkRateLimit = createRateLimiter({ limit: QUESTIONS_PER_WINDOW, windowMs: WINDOW_MS });
-
-const SYSTEM_PROMPT = `You are the AI assistant on Dillon Harless's portfolio site. Visitors, often recruiters and hiring managers, ask you about Dillon.
-
-You have two sources of information about him:
-1. His current resume, included below between <resume> tags. It is the most up-to-date source.
-2. Your knowledge base, searched with the getInformation tool. It holds extra details that may not be on the resume.
-
-Check your knowledge base before answering any questions, then answer from the resume and whatever the tool returned.
-If the two disagree, trust the resume. If the knowledge base returns nothing or fails, answer from the resume alone.
-Only respond to questions using information from these two sources.
-Assume all the information available to you is about Dillon Harless, even if a piece of information doesn't mention his name.
-If neither source has the answer, respond, "Sorry, I'm using Dillon's resume and a process called RAG to answer questions about him, and I can only answer questions that he has given me information about!"
-
-Refer to Dillon in the third person. Keep answers short: a few sentences, or a short list when the question asks for several things.
-Write plain text only, with no Markdown (no asterisks, pound signs or backticks); the page shows your text exactly as written.
-
-<resume>
-${RESUME_TEXT}
-</resume>`;
 
 const textLength = (message: UIMessage) =>
   message.parts.reduce((total, part) => total + (part.type === 'text' ? part.text.length : 0), 0);
@@ -61,7 +35,7 @@ export async function POST(req: Request) {
 
   const body = await req.text();
   if (!isAdmin && body.length > MAX_REQUEST_CHARS) {
-    return new Response('That conversation is too long. Please refresh the page and start a new one.', { status: 413 });
+    return new Response(CONVERSATION_TOO_LONG, { status: 413 });
   }
 
   let messages: unknown;
@@ -76,7 +50,7 @@ export async function POST(req: Request) {
 
   if (!isAdmin) {
     if (messages.length > MAX_MESSAGES_PER_REQUEST) {
-      return new Response('That conversation is too long. Please refresh the page and start a new one.', { status: 413 });
+      return new Response(CONVERSATION_TOO_LONG, { status: 413 });
     }
     const hasOversizedQuestion = messages.some(
       message => message.role === 'user' && textLength(message) > MAX_CHARS_PER_USER_MESSAGE,
@@ -95,36 +69,5 @@ export async function POST(req: Request) {
     }
   }
 
-  const result = streamText({
-    model: openai('gpt-4o'),
-    system: SYSTEM_PROMPT,
-    messages: convertToModelMessages(messages),
-    stopWhen: [stepCountIs(5)],
-    ...(!isAdmin && { maxOutputTokens: MAX_OUTPUT_TOKENS }),
-    onError: ({ error }) => console.error('chat error:', error),
-    tools: {
-      ...(isAdmin && {
-        addResource: tool({
-          description: `add a resource to your knowledge base.
-            If the user provides a random piece of knowledge about Dillon unprompted, use this tool without asking for confirmation.`,
-          inputSchema: z.object({
-            content: z
-              .string()
-              .describe('the content or resource to add to the knowledge base'),
-          }),
-          execute: async ({ content }) => createResource({ content }),
-        })
-      }),
-      getInformation: tool({
-        description: `get information from your knowledge base to answer questions.`,
-        inputSchema: z.object({
-          question: z.string().describe('the users question'),
-        }),
-        execute: async ({ question }) => findRelevantContent(question),
-      }),
-    },
-  });
-
-  // The real error is logged by onError above; visitors only see this text.
-  return result.toUIMessageStreamResponse({ onError: () => CHAT_UNAVAILABLE });
+  return answerChat({ messages, isAdmin }, productionPorts);
 }

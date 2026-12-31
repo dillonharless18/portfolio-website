@@ -1,5 +1,4 @@
-// Profile details used across the site. Change them here, not in the components.
-// Keep them in step with the resume PDF in public/.
+// Keep in step with the resume PDF in public/.
 
 export const site = {
   name: "Dillon Harless",

@@ -36,7 +36,6 @@ const isKnowledgeMatchList = (value: unknown): value is KnowledgeMatch[] =>
 // Messages the chat API writes for visitors; anything else gets a generic apology.
 const VISITOR_ERROR_PREFIXES = ['Too many questions', 'Please keep questions', 'That conversation is too long'];
 
-// A limit the visitor hit (worth showing as written), as opposed to the AI being down.
 const limitMessage = (error: Error) =>
   VISITOR_ERROR_PREFIXES.some(prefix => error.message.startsWith(prefix)) ? error.message : null;
 
@@ -90,7 +89,6 @@ export default function Chat() {
   const endRef = useRef<HTMLDivElement | null>(null);
   const isBusy = status === 'submitted' || status === 'streaming';
 
-  // Auto-scroll when new messages arrive (works for streaming too)
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages]);

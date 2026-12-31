@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     secure: true,
     sameSite: "lax",
     path: "/",
-    maxAge: 60 * 60 * 8, // 8h
+    maxAge: 60 * 60 * 8,
   })
   return new Response("ok")
 }

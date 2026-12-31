@@ -82,13 +82,13 @@ export const tiles: Tile[] = [
     methods: [{ signature: "query(sql, params)", description: "Runs SQL against the orders database." }],
   },
   {
-    id: "sendgrid-sdk",
-    name: "SendGridSdk",
+    id: "postmark-sdk",
+    name: "PostmarkSdk",
     kind: "vendor",
     home: "outside",
     seamId: "notification",
-    summary: "SendGrid's own client library.",
-    methods: [{ signature: "send(message)", description: "Sends one email through SendGrid." }],
+    summary: "Postmark's own client library.",
+    methods: [{ signature: "sendEmail(message)", description: "Sends one email through Postmark." }],
   },
 
   // Wiring: here from the start.
@@ -204,7 +204,7 @@ export const tiles: Tile[] = [
     seamId: "notification",
     optional: true,
     belongs: ADAPTER_BELONGS,
-    summary: "Notifier, written as SendGrid email.",
+    summary: "Notifier, written as Postmark email.",
     methods: [
       {
         signature: "notify(customer, event)",
@@ -252,7 +252,7 @@ export const seams: Seam[] = [
   {
     id: "notification",
     clients: ["order-service", "refund-service"],
-    provider: "sendgrid-sdk",
+    provider: "postmark-sdk",
     port: "notifier",
     adapter: "email-notifier",
     fake: {
@@ -323,7 +323,7 @@ export const scenarios: Scenario[] = [
     },
     verdicts: {
       direct: {
-        text: "placeOrder cannot run unless Stripe, Postgres and SendGrid all answer. A test can swap in imitations of the vendor clients, but then it imitates code you cannot change, which Freeman and his co-authors advise against.",
+        text: "placeOrder cannot run unless Stripe, Postgres and Postmark all answer. A test can swap in imitations of the vendor clients, but then it imitates code you cannot change, which Freeman and his co-authors advise against.",
         sourceIds: ["freeman-2004"],
       },
       mixed: {

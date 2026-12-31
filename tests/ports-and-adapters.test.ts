@@ -182,7 +182,7 @@ test("an adapter nobody calls is still rewritten when its vendor goes", () => {
 test("testing the order logic with direct calls needs all three vendors running", () => {
   const result = run("test-order-logic", directDesign)
 
-  assert.deepEqual(result.liveSystems, ["stripe-sdk", "postgres-client", "sendgrid-sdk"])
+  assert.deepEqual(result.liveSystems, ["stripe-sdk", "postgres-client", "postmark-sdk"])
   assert.equal(result.touched, 0)
   assert.equal(result.outcome, "direct")
 })
@@ -199,7 +199,7 @@ test("testing the order logic behind ports needs no vendor, and one fake per por
 test("each port takes one vendor out of the test", () => {
   const result = run("test-order-logic", paymentPorted)
 
-  assert.deepEqual(result.liveSystems, ["postgres-client", "sendgrid-sdk"])
+  assert.deepEqual(result.liveSystems, ["postgres-client", "postmark-sdk"])
   assert.deepEqual(touchedTiles(result), ["fake-payment-gateway"])
   assert.equal(result.outcome, "mixed")
 })

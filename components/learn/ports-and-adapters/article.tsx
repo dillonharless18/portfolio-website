@@ -77,7 +77,7 @@ export function Article({ activeScenarioId, onTry }: ArticleProps) {
       <Section id="the-question" title="Direct calls work until something changes">
         <p>
           The playground opens on an order service with no interfaces in it. <Code>OrderService</Code> charges
-          the card through Stripe&rsquo;s client, saves the order with SQL and sends a receipt through SendGrid.{" "}
+          the card through Stripe&rsquo;s client, saves the order with SQL and sends a receipt through Postmark.{" "}
           <Code>RefundService</Code> uses the same three vendors. It is four files, and it works.
         </p>
         <p>

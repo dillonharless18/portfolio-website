@@ -1,7 +1,7 @@
 "use client"
 
 import { Fragment, type DragEvent } from "react"
-import { GripVertical } from "lucide-react"
+import { GripVertical, Undo2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { Tile, TileKind } from "@/lib/learn/ports-and-adapters/model"
 
@@ -54,6 +54,8 @@ interface TileCardProps {
   dependenciesClassName?: string
   className?: string
   onSelect?: (tileId: string) => void
+  /** Given for a tile the player has placed: the card then shows a button that sends it back to the toolbox. */
+  onReturn?: (tileId: string) => void
   onDragStart?: (tileId: string, event: DragEvent<HTMLDivElement>) => void
   onDragEnd?: () => void
   onHoverChange?: (tileId: string | null) => void
@@ -79,6 +81,7 @@ export function TileCard({
   dependenciesClassName,
   className,
   onSelect,
+  onReturn,
   onDragStart,
   onDragEnd,
   onHoverChange,
@@ -143,6 +146,22 @@ export function TileCard({
           <h4 className="min-w-0 flex-1 font-mono text-[13px] font-semibold leading-tight [overflow-wrap:anywhere]">
             {tile.name}
           </h4>
+        )}
+        {onReturn && (
+          <button
+            type="button"
+            data-return-tile={tile.id}
+            title="Back to the toolbox"
+            aria-label={`Put ${tile.name} back in the toolbox`}
+            onClick={(event) => {
+              // Sends the tile back; it is not a click that selects the tile.
+              event.stopPropagation()
+              onReturn(tile.id)
+            }}
+            className="-mt-1 -mr-1 flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors outline-none hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <Undo2 aria-hidden className="size-3.5" />
+          </button>
         )}
       </div>
 

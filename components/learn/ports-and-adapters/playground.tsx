@@ -237,6 +237,7 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
         setMessage(null)
         setSelectedId(selectedId === tileId ? null : tileId)
       }}
+      onReturn={tile.optional && isOnBoard(design, tile) ? (tileId) => move(tileId, "toolbox") : undefined}
       onDragStart={(tileId, event) => {
         event.dataTransfer.setData("text/plain", tileId)
         event.dataTransfer.effectAllowed = "move"
@@ -322,7 +323,8 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
         </div>
         {inToolbox.length === 0 ? (
           <p className="px-1 pb-1 text-xs text-muted-foreground">
-            Empty. Every port and adapter is on the board. Drag one back here to take it away.
+            Empty. Every port and adapter is on the board. A tile&rsquo;s return button, or a drag back here,
+            takes it away.
           </p>
         ) : (
           <div className="flex gap-2 overflow-x-auto px-1 pt-2 pb-2">

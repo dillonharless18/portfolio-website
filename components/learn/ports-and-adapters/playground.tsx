@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type DragEvent } from "react"
 import { RotateCcw, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Cite, useLearnNavigation } from "@/components/learn/cite"
+import { useDragAutoScroll } from "@/components/learn/use-drag-auto-scroll"
 import { cn } from "@/lib/utils"
 import { scenarios, seams, sources, tiles, zones } from "@/lib/learn/ports-and-adapters/data"
 import {
@@ -90,6 +91,8 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
   const [message, setMessage] = useState<Message | null>(null)
   // The tile to put keyboard focus back on once it has been moved or the move was cancelled.
   const [refocusId, setRefocusId] = useState<string | null>(null)
+  const playgroundRef = useRef<HTMLElement>(null)
+  const countsBarRef = useRef<HTMLDivElement>(null)
   const boardRef = useRef<HTMLDivElement>(null)
   const placementBarRef = useRef<HTMLDivElement>(null)
   // Whether the visitor last used the keyboard. A keyboard user's view follows the moved tile; a tap leaves it alone.
@@ -133,6 +136,9 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
         })),
     [edges, result],
   )
+
+  // A held tile scrolls the playground when it nears the top or bottom, so the toolbox or a far zone can be reached.
+  useDragAutoScroll(draggingId !== null, playgroundRef, countsBarRef)
 
   const selectedTile = selectedId ? findTile(selectedId) : null
   const movingTile = selectedTile ?? (draggingId ? findTile(draggingId) : null)
@@ -268,6 +274,7 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
 
   return (
     <section
+      ref={playgroundRef}
       aria-label="Playground"
       className="space-y-4"
       onKeyDownCapture={() => {
@@ -290,6 +297,7 @@ export function Playground({ activeScenarioId, onScenarioChange, attention }: Pl
 
       {/* The counts stay in view while the board scrolls, so a move shows its effect at once. */}
       <div
+        ref={countsBarRef}
         aria-live="polite"
         className="sticky top-[7.25rem] z-30 rounded-lg border bg-background/95 px-3 py-2 shadow-sm backdrop-blur xl:top-0"
       >

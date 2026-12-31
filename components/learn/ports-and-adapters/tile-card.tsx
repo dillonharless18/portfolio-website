@@ -59,7 +59,6 @@ interface TileCardProps {
   onHoverChange?: (tileId: string | null) => void
 }
 
-/** One file of the example repository: its name, its methods and a line on each. */
 /** Lets a long signature wrap after a dot or an opening bracket instead of in the middle of a word. */
 const breakable = (signature: string) =>
   signature.split(/(?<=[.(])/).map((part, index) => (
@@ -69,6 +68,7 @@ const breakable = (signature: string) =>
     </Fragment>
   ))
 
+/** One file of the example repository: its name, its methods and a line on each. */
 export function TileCard({
   tile,
   movable = false,

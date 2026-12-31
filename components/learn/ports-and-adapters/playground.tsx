@@ -135,12 +135,16 @@ export function Playground({ activeScenarioId, onScenarioChange }: PlaygroundPro
     setRefocusId(null)
   }, [refocusId])
 
+  /** Drops the selection without moving the tile, and puts the keyboard back on it. */
+  const cancelMove = () => {
+    setRefocusId(selectedId)
+    setSelectedId(null)
+  }
+
   useEffect(() => {
     if (!selectedId) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return
-      setRefocusId(selectedId)
-      setSelectedId(null)
+      if (event.key === "Escape") cancelMove()
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
@@ -457,15 +461,7 @@ export function Playground({ activeScenarioId, onScenarioChange }: PlaygroundPro
                 </Button>
               ))
             )}
-            <Button
-              size="sm"
-              variant="ghost"
-              className="ml-auto"
-              onClick={() => {
-                setRefocusId(selectedTile.id)
-                setSelectedId(null)
-              }}
-            >
+            <Button size="sm" variant="ghost" className="ml-auto" onClick={cancelMove}>
               Cancel
             </Button>
           </div>
